@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>My Account — E-Sokoni</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="CSS/account.css">
+  <link rel="icon" type="image/png" href="images/E-SOKONI LOGO.png">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+  <!-- TICKER -->
+  <div class="ticker"><span>🚚 Free delivery on orders over <b>KSh 1,500</b> &nbsp;|&nbsp; 🏆 You have <b
+        id="tickerPts">12,450</b> loyalty points — redeem now! &nbsp;|&nbsp; 🎁 Refer a friend, earn <b>KSh 200</b> each
+      &nbsp;|&nbsp; 🌿 Organic bonus: earn <b>2×</b> points this week &nbsp;&nbsp;&nbsp; 🚚 Free delivery on orders over
+      <b>KSh 1,500</b> &nbsp;|&nbsp; 🏆 You have <b>12,450</b> loyalty points — redeem now! &nbsp;|&nbsp; 🎁 Refer a
+      friend, earn <b>KSh 200</b> each</span></div>
+
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+    <div class="topnav-logo" onclick="window.location='index.html'">
+      <img src="images/E-SOKONI LOGO.png" alt="E-Sokoni">
+    </div>
+    <div class="topnav-search">
+      <input type="text" placeholder="Search products...">
+      <button>🔍</button>
+    </div>
+    <div class="topnav-links">
+      <a href="index.html#shop">Shop</a>
+      <a href="index.html#delivery">Delivery</a>
+      <a href="loyalty.html">Rewards</a>
+    </div>
+    <div class="topnav-right">
+      <a href="cart.html"><button class="btn-cart-nav">🛒 Cart <span class="cart-badge"
+            id="cartBadge">0</span></button></a>
+    </div>
+  </nav>
+
+  <!-- SIDEBAR OVERLAY (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- PAGE SHELL -->
+  <div class="page-shell">
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-profile">
+        <div class="sb-avatar" id="sbAvatar">WK</div>
+        <div class="sb-name" id="sbName">Wanjiku Kamau</div>
+        <div class="sb-tier"><span class="tier-badge" id="sbTier">Gold</span></div>
+        <div class="sb-pts">Points balance: <b id="sbPts">12,450</b></div>
+      </div>
+
+      <nav class="sb-nav">
+        <div class="sb-section-label">Overview</div>
+        <div class="sb-item active" onclick="showSection('dashboard',this)">
+          <span class="sb-icon">📊</span><span class="sb-label">Dashboard</span>
+        </div>
+        <div class="sb-item" onclick="showSection('insights',this)">
+          <span class="sb-icon">💡</span><span class="sb-label">Savings Insights</span>
+          <span class="sb-badge gold">New</span>
+        </div>
+
+        <div class="sb-section-label">Shopping</div>
+        <div class="sb-item" onclick="showSection('orders',this)">
+          <span class="sb-icon">📦</span><span class="sb-label">My Orders</span>
+          <span class="sb-badge" id="pendingBadge">2</span>
+        </div>
+        <div class="sb-item" onclick="showSection('saved',this)">
+          <span class="sb-icon">💾</span><span class="sb-label">Saved Items</span>
+        </div>
+        <div class="sb-item" onclick="showSection('loyalty',this)">
+          <span class="sb-icon">🏆</span><span class="sb-label">Loyalty & Rewards</span>
+        </div>
+        <div class="sb-item" onclick="showSection('referral',this)">
+          <span class="sb-icon">🎁</span><span class="sb-label">Refer a Friend</span>
+        </div>
+
+        <div class="sb-section-label">Account</div>
+        <div class="sb-item" onclick="showSection('profile',this)">
+          <span class="sb-icon">👤</span><span class="sb-label">Profile</span>
+        </div>
+        <div class="sb-item" onclick="showSection('addresses',this)">
+          <span class="sb-icon">📍</span><span class="sb-label">Addresses</span>
+        </div>
+        <div class="sb-item" onclick="showSection('payments',this)">
+          <span class="sb-icon">💳</span><span class="sb-label">Payment Methods</span>
+        </div>
+        <div class="sb-item" onclick="showSection('notifications',this)">
+          <span class="sb-icon">🔔</span><span class="sb-label">Notifications</span>
+        </div>
+        <div class="sb-item" onclick="showSection('security',this)">
+          <span class="sb-icon">🔒</span><span class="sb-label">Security</span>
+        </div>
+
+        <div class="sb-section-label">Help</div>
+        <div class="sb-item" onclick="showSection('support',this)">
+          <span class="sb-icon">🎧</span><span class="sb-label">Support</span>
+        </div>
+      </nav>
+
+      <div class="sb-footer">
+        <div class="sb-logout" onclick="logout()">
+          <span style="font-size:1.1rem">🚪</span>
+          <span>Sign Out</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══ MAIN CONTENT ═══ -->
+    <main class="main">
+
+      <!-- ══════════════════════════════════
+  DASHBOARD
+══════════════════════════════════ -->
+      <div class="section active" id="sec-dashboard">
+        <div class="page-title">
+          <h1>Good morning, <span id="greetName">Wanjiku</span> 👋</h1>
+          <p id="greetSub">Here's what's happening with your E-Sokoni account today.</p>
+        </div>
+
+        <!-- Stat cards -->
+        <div class="stat-grid">
+          <div class="stat-card green">
+            <div class="stat-icon">🛒</div>
+            <div class="stat-label">Total Orders</div>
+            <div class="stat-val" id="statOrders" data-count="87">0</div>
+            <div class="stat-sub">All time</div>
+            <div class="stat-delta up">↑ 12 this month</div>
+          </div>
+          <div class="stat-card gold">
+            <div class="stat-icon">💰</div>
+            <div class="stat-label">Total Spent</div>
+            <div class="stat-val" id="statSpent" data-count="245800" data-prefix="KSh ">KSh 0</div>
+            <div class="stat-sub">Since March 2023</div>
+            <div class="stat-delta up">↑ KSh 29,300 this month</div>
+          </div>
+          <div class="stat-card blue">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-label">Loyalty Points</div>
+            <div class="stat-val" id="statPoints" data-count="12450">0</div>
+            <div class="stat-sub">Worth KSh 124.50</div>
+            <div class="stat-delta up">↑ 940 this month</div>
+          </div>
+          <div class="stat-card purple">
+            <div class="stat-icon">💚</div>
+            <div class="stat-label">Total Saved</div>
+            <div class="stat-val" id="statSaved" data-prefix="KSh " data-count="18200">KSh 0</div>
+            <div class="stat-sub">Via discounts & deals</div>
+            <div class="stat-delta up">↑ KSh 1,840 this month</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-hdr">
+            <h2>🛒 Live Shopping Snapshot</h2>
+            <span class="card-hdr-action" onclick="window.location='cart.html'">Open Cart →</span>
+          </div>
+          <div class="card-body"
+            style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;align-items:start">
+            <div style="padding:16px;border-radius:20px;border:1px solid var(--border);background:var(--card)">
+              <div class="stat-label">Items in cart</div>
+              <div class="stat-val" id="liveCartCount" style="font-size:1.7rem">0</div>
+            </div>
+            <div style="padding:16px;border-radius:20px;border:1px solid var(--border);background:var(--card)">
+              <div class="stat-label">Cart total</div>
+              <div class="stat-val" id="liveCartTotal" style="font-size:1.7rem">KSh 0</div>
+            </div>
+            <div style="padding:16px;border-radius:20px;border:1px solid var(--border);background:var(--card)">
+              <div class="stat-label">Potential points</div>
+              <div class="stat-val" id="liveCartPoints" style="font-size:1.7rem">0 pts</div>
+            </div>
+            <div
+              style="grid-column:1/-1;padding:16px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--muted);font-size:.95rem">
+              <div id="liveCartDelivery">Your cart is empty. Start shopping to see live stats.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="chart-grid">
+          <!-- Spending chart -->
+          <div class="card">
+            <div class="card-hdr">
+              <h2>📈 Spending Overview</h2>
+              <div style="display:flex;gap:6px">
+                <button class="chart-tab active" onclick="switchChart('monthly',this)">Monthly</button>
+                <button class="chart-tab" onclick="switchChart('weekly',this)">Weekly</button>
+                <button class="chart-tab" onclick="switchChart('category',this)">By Category</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-wrap">
+                <canvas id="spendingChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Insight panel -->
+          <div class="insight-panel">
+            <div>
+              <div class="ip-title">🌿 Spending Breakdown</div>
+              <div class="ip-sub">This month's category split</div>
+            </div>
+            <div class="donut-wrap">
+              <canvas id="donutChart"></canvas>
+            </div>
+            <div class="donut-legend" id="donutLegend"></div>
+            <div class="ip-stat">
+              <div class="ip-stat-label">Best Savings Day</div>
+              <div class="ip-stat-val">Wednesday <span>avg 18% off</span></div>
+            </div>
+            <div class="ip-stat">
+              <div class="ip-stat-label">Most Ordered Item</div>
+              <div class="ip-stat-val">Hass Avocados <span>×34 orders</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent orders -->
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-hdr">
+            <h2>📦 Recent Orders</h2>
+            <span class="card-hdr-action"
+              onclick="showSection('orders',document.querySelector('[onclick*=orders]'))">View all →</span>
+          </div>
+          <div class="card-body" style="padding:0 20px">
+            <div id="recentOrdersList"></div>
+          </div>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="card">
+          <div class="card-hdr">
+            <h2>⚡ Quick Actions</h2>
+          </div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">
+              <div
+                style="text-align:center;cursor:pointer;padding:14px 8px;border-radius:12px;border:1.5px solid var(--border);transition:.2s;background:var(--card)"
+                onmouseover="this.style.borderColor='var(--gl)';this.style.background='var(--gxp)'"
+                onmouseout="this.style.borderColor='var(--border)';this.style.background='var(--card)'"
+                onclick="window.location='index.html#shop'">
+                <div style="font-size:1.5rem;margin-bottom:6px">🛍️</div>
+                <div style="font-size:.73rem;font-weight:700;color:var(--body)">Shop Now</div>
+              </div>
+              <div
+                style="text-align:center;cursor:pointer;padding:14px 8px;border-radius:12px;border:1.5px solid var(--border);transition:.2s"
+                onmouseover="this.style.borderColor='var(--gl)';this.style.background='var(--gxp)'"
+                onmouseout="this.style.borderColor='var(--border)';this.style.background=''"
+                onclick="showSection('orders',document.querySelectorAll('.sb-item')[2])">
+                <div style="font-size:1.5rem;margin-bottom:6px">📦</div>
+                <div style="font-size:.73rem;font-weight:700;color:var(--body)">Track Order</div>
+              </div>
+              <div
+                style="text-align:center;cursor:pointer;padding:14px 8px;border-radius:12px;border:1.5px solid var(--border);transition:.2s"
+                onmouseover="this.style.borderColor='var(--gl)';this.style.background='var(--gxp)'"
+                onmouseout="this.style.borderColor='var(--border)';this.style.background=''"
+                onclick="showSection('loyalty',document.querySelectorAll('.sb-item')[4])">
+                <div style="font-size:1.5rem;margin-bottom:6px">🏆</div>
+                <div style="font-size:.73rem;font-weight:700;color:var(--body)">Redeem Points</div>
+              </div>
+              <div
+                style="text-align:center;cursor:pointer;padding:14px 8px;border-radius:12px;border:1.5px solid var(--border);transition:.2s"
+                onmouseover="this.style.borderColor='var(--gl)';this.style.background='var(--gxp)'"
+                onmouseout="this.style.borderColor='var(--border)';this.style.background=''"
+                onclick="showSection('referral',document.querySelectorAll('.sb-item')[5])">
+                <div style="font-size:1.5rem;margin-bottom:6px">🎁</div>
+                <div style="font-size:.73rem;font-weight:700;color:var(--body)">Refer Friend</div>
+              </div>
+              <div
+                style="text-align:center;cursor:pointer;padding:14px 8px;border-radius:12px;border:1.5px solid var(--border);transition:.2s"
+                onmouseover="this.style.borderColor='var(--gl)';this.style.background='var(--gxp)'"
+                onmouseout="this.style.borderColor='var(--border)';this.style.background=''"
+                onclick="showSection('support',document.querySelectorAll('.sb-item')[12])">
+                <div style="font-size:1.5rem;margin-bottom:6px">🎧</div>
+                <div style="font-size:.73rem;font-weight:700;color:var(--body)">Get Help</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════
+  SAVINGS INSIGHTS
+══════════════════════════════════ -->
+      <div class="section" id="sec-insights">
+        <div class="page-title">
+          <h1>Savings <em style="font-style:normal;color:var(--g)">Insights</em> 💡</h1>
+          <p>Personalised tips based on your shopping habits to help you spend smarter.</p>
+        </div>
+
+        <div class="tips-hero">
+          <h2>You've saved KSh 18,200 with E-Sokoni this year 🎉</h2>
+          <p>Based on your purchase history, we've found 6 ways you could save an additional <strong>KSh 4,200+</strong>
+            every month without changing what you buy.</p>
+        </div>
+
+        <div class="savings-summary">
+          <div class="ss-card">
+            <div class="ss-icon">🏷️</div>
+            <div class="ss-val">KSh 6,400</div>
+            <div class="ss-label">Saved via coupons</div>
+          </div>
+          <div class="ss-card">
+            <div class="ss-icon">🚚</div>
+            <div class="ss-val">KSh 4,800</div>
+            <div class="ss-label">Free delivery savings</div>
+          </div>
+          <div class="ss-card">
+            <div class="ss-icon">🏆</div>
+            <div class="ss-val">KSh 7,000</div>
+            <div class="ss-label">Loyalty points redeemed</div>
+          </div>
+        </div>
+
+        <!-- Spending vs savings chart -->
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-hdr">
+            <h2>📊 Spending vs Savings — Last 6 Months</h2>
+          </div>
+          <div class="card-body">
+            <div style="position:relative;height:220px"><canvas id="savingsChart"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Tips grid -->
+        <div
+          style="margin-bottom:16px;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--text)">
+          Personalised Recommendations</div>
+        <div class="tips-grid">
+
+          <div class="tip-card green">
+            <div class="tip-hdr">
+              <div class="tip-icon green">🗓️</div>
+              <div>
+                <div class="tip-title">Shop on Wednesdays</div>
+                <div class="tip-sub">Best deals day for your basket</div>
+              </div>
+            </div>
+            <div class="tip-body">Your order history shows that produce you typically buy — avocados, tomatoes, and
+              greens — are most discounted on Wednesdays (avg 18–22% off). Shifting your weekly shop by just 1 day could
+              save you significantly.</div>
+            <div class="tip-saving">💰 Estimated saving: KSh 520/month</div>
+            <br>
+            <span class="tip-action" onclick="window.location='index.html#shop'">Shop Wednesday Deals →</span>
+          </div>
+
+          <div class="tip-card gold">
+            <div class="tip-hdr">
+              <div class="tip-icon gold">📦</div>
+              <div>
+                <div class="tip-title">Buy Eggs in Bulk</div>
+                <div class="tip-sub">You order eggs every 5 days</div>
+              </div>
+            </div>
+            <div class="tip-body">You've ordered free-range eggs 18 times this year — almost weekly. A tray of 30 costs
+              KSh 320 vs KSh 130 for 12 eggs. Buying the tray gives you 30% savings per egg and reduces delivery fees
+              since orders consolidate.</div>
+            <div class="tip-saving">💰 Estimated saving: KSh 380/month</div>
+            <br>
+            <span class="tip-action" onclick="window.location='index.html#shop'">Add Egg Tray to Cart →</span>
+          </div>
+
+          <div class="tip-card blue">
+            <div class="tip-hdr">
+              <div class="tip-icon blue">🏆</div>
+              <div>
+                <div class="tip-title">Redeem Your Points</div>
+                <div class="tip-sub">12,450 pts worth KSh 124.50</div>
+              </div>
+            </div>
+            <div class="tip-body">You have 12,450 loyalty points sitting idle — equivalent to KSh 124.50 off your next
+              order. Points expire after 24 months of inactivity. You last redeemed 4 months ago. Use them before they
+              lose value!</div>
+            <div class="tip-saving">💰 Available now: KSh 124.50 off</div>
+            <br>
+            <span class="tip-action" onclick="showSection('loyalty',document.querySelectorAll('.sb-item')[4])">Redeem
+              Points →</span>
+          </div>
+
+          <div class="tip-card purple">
+            <div class="tip-hdr">
+              <div class="tip-icon purple">🎁</div>
+              <div>
+                <div class="tip-title">Refer 2 More Friends</div>
+                <div class="tip-sub">Earn KSh 400 in credits</div>
+              </div>
+            </div>
+            <div class="tip-body">You've already referred 3 friends and earned KSh 600 in referral credits! Referring
+              just 2 more friends earns you another KSh 400. Your referral link is unique — share it on WhatsApp or
+              social media anytime.</div>
+            <div class="tip-saving">💰 Potential earning: KSh 400</div>
+            <br>
+            <span class="tip-action" onclick="showSection('referral',document.querySelectorAll('.sb-item')[5])">Share
+              Referral Link →</span>
+          </div>
+
+          <div class="tip-card red">
+            <div class="tip-hdr">
+              <div class="tip-icon red">🚚</div>
+              <div>
+                <div class="tip-title">Consolidate Small Orders</div>
+                <div class="tip-sub">You paid delivery 4× last month</div>
+              </div>
+            </div>
+            <div class="tip-body">Last month you placed 4 orders under KSh 1,500 and paid KSh 200 delivery each time —
+              that's KSh 800 in avoidable fees. Planning a slightly larger weekly shop above KSh 1,500 would make all
+              those deliveries free.</div>
+            <div class="tip-saving">💰 Estimated saving: KSh 800/month</div>
+            <br>
+            <span class="tip-action" onclick="window.location='index.html#shop'">Plan Weekly Shop →</span>
+          </div>
+
+          <div class="tip-card green">
+            <div class="tip-hdr">
+              <div class="tip-icon green">🌿</div>
+              <div>
+                <div class="tip-title">Organic Double Points</div>
+                <div class="tip-sub">Earn 2× on organic items</div>
+              </div>
+            </div>
+            <div class="tip-body">As a Gold member, you already earn 12 pts per KSh 100. On organic items you earn 24
+              pts per KSh 100. You spend ~KSh 3,500/month on conventional produce that has organic alternatives
+              available at similar prices.</div>
+            <div class="tip-saving">💰 Extra pts value: KSh 84/month</div>
+            <br>
+            <span class="tip-action" onclick="window.location='index.html#shop'">Browse Organic →</span>
+          </div>
+
+        </div>
+
+        <!-- Spending heatmap -->
+        <div class="card" style="margin-top:20px">
+          <div class="card-hdr">
+            <h2>🗺️ Your Shopping Patterns</h2>
+          </div>
+          <div class="card-body">
+            <div style="margin-bottom:14px;font-size:.82rem;color:var(--muted)">Average spend by day of week — darker =
+              higher spend</div>
+            <div style="display:flex;gap:8px;align-items:flex-end;height:80px" id="heatmapBars"></div>
+            <div style="display:flex;gap:8px;margin-top:6px" id="heatmapLabels"></div>
+            <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+              <div style="background:var(--gxp);border-radius:10px;padding:12px;text-align:center">
+                <div
+                  style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">
+                  Peak Shopping Time</div>
+                <div style="font-size:.95rem;font-weight:800;color:var(--gd)">7–9 AM</div>
+              </div>
+              <div style="background:var(--goldp);border-radius:10px;padding:12px;text-align:center">
+                <div
+                  style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">
+                  Avg Order Value</div>
+                <div style="font-size:.95rem;font-weight:800;color:var(--gd)">KSh 2,825</div>
+              </div>
+              <div style="background:var(--purpp);border-radius:10px;padding:12px;text-align:center">
+                <div
+                  style="font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">
+                  Favourite Category</div>
+                <div style="font-size:.95rem;font-weight:800;color:var(--purple)">Fresh Produce</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════
+  ORDERS
+══════════════════════════════════ -->
+      <div class="section" id="sec-orders">
+        <div class="page-title">
+          <h1>My <em style="font-style:normal;color:var(--g)">Orders</em> 📦</h1>
+          <p>Track, reorder, and review all your past and active orders.</p>
+        </div>
+        <div class="orders-filter">
+          <button class="of-btn active" onclick="filterOrders('all',this)">All Orders</button>
+          <button class="of-btn" onclick="filterOrders('active',this)">Active</button>
+          <button class="of-btn" onclick="filterOrders('delivered',this)">Delivered</button>
+          <button class="of-btn" onclick="filterOrders('cancelled',this)">Cancelled</button>
+        </div>
+        <div id="ordersList"></div>
+      </div>
+
+      <!-- ══════════════════════════════════
+  SAVED ITEMS
+══════════════════════════════════ -->
+      <div class="section" id="sec-saved">
+        <div class="page-title">
+          <h1>Saved <em style="font-style:normal;color:var(--g)">Items</em> 💾</h1>
+          <p>Products you've saved for later — add them to your cart when you're ready.</p>
+        </div>
+        <div id="savedItemsList"></div>
+      </div>
+
+      <!-- ══════════════════════════════════
+  LOYALTY
+══════════════════════════════════ -->
+      <div class="section" id="sec-loyalty">
+        <div class="page-title">
+          <h1>Loyalty & <em style="font-style:normal;color:var(--gold)">Rewards</em> 🏆</h1>
+          <p>Earn points on every purchase and redeem them for discounts.</p>
+        </div>
+        <div class="loyalty-hero">
+          <div class="lh-geo"></div>
+          <div class="lh-geo2"></div>
+          <div class="lh-inner">
+            <div class="pts-ring">
+              <div class="pts-ring-num" id="loyaltyPtsBig">12,450</div>
+              <div class="pts-ring-label">Points</div>
+            </div>
+            <div class="lh-info">
+              <h2 class="lh-title">🥇 Gold Member</h2>
+              <p class="lh-sub">Earning 12 pts per KSh 100 spent · 2× on organic items · Free express delivery upgrade
+                quarterly</p>
+              <div class="tier-progress-wrap">
+                <div class="tier-prog-labels"><span>Gold (0)</span><span>Platinum (25,000 pts)</span></div>
+                <div class="tier-prog-bar">
+                  <div class="tier-prog-fill" style="width:50%" id="tierFill"></div>
+                </div>
+                <div class="tier-prog-next" id="tierNext">12,550 more points to reach Platinum tier</div>
+              </div>
+              <div class="lh-badges">
+                <span class="lh-badge">🚚 Free Quarterly Express</span>
+                <span class="lh-badge">🌿 2× Organic Points</span>
+                <span class="lh-badge">🎂 Birthday Bonus</span>
+                <span class="lh-badge">🔒 Priority Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pts-action-cards">
+          <div class="pa-card">
+            <div class="pa-icon">🛒</div>
+            <div class="pa-title">Earn Points</div>
+            <div class="pa-sub">Shop and earn on every order</div>
+            <div class="pa-pts">12 pts / KSh 100</div>
+          </div>
+          <div class="pa-card" onclick="openRedeemModal()">
+            <div class="pa-icon">💎</div>
+            <div class="pa-title">Redeem Points</div>
+            <div class="pa-sub">Use points on your next order</div>
+            <div class="pa-pts">100 pts = KSh 1</div>
+          </div>
+          <div class="pa-card">
+            <div class="pa-icon">🎁</div>
+            <div class="pa-title">Bonus Missions</div>
+            <div class="pa-sub">Complete tasks for bonus pts</div>
+            <div class="pa-pts">Up to +500 pts</div>
+          </div>
+        </div>
+
+        <div class="loyalty-grid">
+          <!-- Tier comparison -->
+          <div class="card">
+            <div class="card-hdr">
+              <h2>🏅 Tier Benefits</h2>
+            </div>
+            <div class="card-body" style="padding:0">
+              <table style="width:100%;border-collapse:collapse;font-size:.8rem">
+                <thead>
+                  <tr style="background:var(--gd);color:#fff">
+                    <th style="padding:10px 14px;text-align:left;font-weight:700">Benefit</th>
+                    <th style="padding:10px 14px;text-align:center">Silver</th>
+                    <th style="padding:10px 14px;text-align:center;background:rgba(255,255,255,.1)">Gold ★</th>
+                    <th style="padding:10px 14px;text-align:center">Platinum</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="padding:9px 14px;border-bottom:1px solid var(--border)">Points per KSh 100</td>
+                    <td style="text-align:center;border-bottom:1px solid var(--border)">8</td>
+                    <td
+                      style="text-align:center;border-bottom:1px solid var(--border);background:var(--gxp);font-weight:700;color:var(--gd)">
+                      12</td>
+                    <td style="text-align:center;border-bottom:1px solid var(--border)">18</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:9px 14px;border-bottom:1px solid var(--border)">Organic multiplier</td>
+                    <td style="text-align:center;border-bottom:1px solid var(--border)">1.5×</td>
+                    <td
+                      style="text-align:center;border-bottom:1px solid var(--border);background:var(--gxp);font-weight:700;color:var(--gd)">
+                      2×</td>
+                    <td style="text-align:center;border-bottom:1px solid var(--border)">3×</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:9px 14px;border-bottom:1px solid var(--border)">Birthday bonus</td>
+                    <td style="text-align:center;border-bottom:1px solid var(--border)">200 pts</td>
+                    <td
+                      style="text-align:center;border-bottom:1px solid var(--border);background:var(--gxp);font-weight:700;color:var(--gd)">
+                      500 pts</td>
+                    <td style="text-align:center;border-bottom:1px solid var(--border)">1,000 pts</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:9px 14px;border-bottom:1px solid var(--border)">Free express delivery</td>
+                    <td style="text-align:center;border-bottom:1px solid var(--border)">—</td>
+                    <td
+                      style="text-align:center;border-bottom:1px solid var(--border);background:var(--gxp);font-weight:700;color:var(--gd)">
+                      Quarterly</td>
+                    <td style="text-align:center;border-bottom:1px solid var(--border)">Monthly</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:9px 14px">Priority support</td>
+                    <td style="text-align:center">—</td>
+                    <td style="text-align:center;background:var(--gxp);font-weight:700;color:var(--gd)">✅</td>
+                    <td style="text-align:center">✅</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <!-- Points history -->
+          <div class="card">
+            <div class="card-hdr">
+              <h2>📜 Points History</h2><span class="card-hdr-action">See all</span>
+            </div>
+            <div class="card-body" style="padding:0 20px">
+              <div class="pts-history" id="ptsHistory"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════
+  PROFILE
+══════════════════════════════════ -->
+      <div class="section" id="sec-profile">
+        <div class="page-title">
+          <h1>My <em style="font-style:normal;color:var(--g)">Profile</em> 👤</h1>
+          <p>Manage your personal information and preferences.</p>
+        </div>
+        <div class="card" style="margin-bottom:18px">
+          <div class="avatar-section">
+            <div class="avatar-big" id="profileAvatar">WK</div>
+            <div class="avatar-info">
+              <h3 id="profileName">Wanjiku Kamau</h3>
+              <p id="profileEmail">wanjiku@gmail.com · Member since March 2023</p>
+              <button class="btn-avatar">📸 Change Photo</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="form-field"><label class="form-label">First Name</label><input class="form-input"
+                  id="fFirstName" value="Wanjiku"></div>
+              <div class="form-field"><label class="form-label">Last Name</label><input class="form-input"
+                  id="fLastName" value="Kamau"></div>
+              <div class="form-field"><label class="form-label">Email Address</label><input class="form-input"
+                  id="fEmail" type="email" value="wanjiku@gmail.com"></div>
+              <div class="form-field"><label class="form-label">Phone Number</label><input class="form-input"
+                  id="fPhone" type="tel" value="+254 712 345 678"></div>
+              <div class="form-field"><label class="form-label">Date of Birth</label><input class="form-input"
+                  type="date" value="1992-04-15"></div>
+              <div class="form-field"><label class="form-label">Gender</label>
+                <select class="form-select">
+                  <option>Prefer not to say</option>
+                  <option selected>Female</option>
+                  <option>Male</option>
+                  <option>Non-binary</option>
+                </select>
+              </div>
+              <div class="form-field full"><label class="form-label">Dietary Preferences</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px" id="dietTags">
+                  <span
+                    style="background:var(--gp);color:var(--gd);padding:4px 12px;border-radius:20px;font-size:.76rem;font-weight:700;cursor:pointer"
+                    onclick="toggleDiet(this)">🌿 Organic</span>
+                  <span
+                    style="background:var(--bg);color:var(--muted);padding:4px 12px;border-radius:20px;font-size:.76rem;font-weight:700;cursor:pointer;border:1px solid var(--border)"
+                    onclick="toggleDiet(this)">🥗 Vegetarian</span>
+                  <span
+                    style="background:var(--bg);color:var(--muted);padding:4px 12px;border-radius:20px;font-size:.76rem;font-weight:700;cursor:pointer;border:1px solid var(--border)"
+                    onclick="toggleDiet(this)">🌱 Vegan</span>
+                  <span
+                    style="background:var(--gp);color:var(--gd);padding:4px 12px;border-radius:20px;font-size:.76rem;font-weight:700;cursor:pointer"
+                    onclick="toggleDiet(this)">🌾 Gluten-free</span>
+                  <span
+                    style="background:var(--bg);color:var(--muted);padding:4px 12px;border-radius:20px;font-size:.76rem;font-weight:700;cursor:pointer;border:1px solid var(--border)"
+                    onclick="toggleDiet(this)">🥛 Dairy-free</span>
+                  <span
+                    style="background:var(--bg);color:var(--muted);padding:4px 12px;border-radius:20px;font-size:.76rem;font-weight:700;cursor:pointer;border:1px solid var(--border)"
+                    onclick="toggleDiet(this)">🥩 Halal</span>
+                </div>
+              </div>
+              <div class="form-field full"><label class="form-label">Special Instructions (default for all
+                  orders)</label><textarea class="form-input" rows="2" style="resize:vertical"
+                  placeholder="e.g. Leave at gate, call on arrival..."></textarea></div>
+            </div>
+            <div class="form-actions" style="margin-top:16px">
+              <button class="btn-save" onclick="saveProfile()">💾 Save Changes</button>
+              <button class="btn-cancel">Cancel</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr">
+            <h2>⚠️ Account Actions</h2>
+          </div>
+          <div class="card-body" style="display:flex;gap:12px;flex-wrap:wrap">
+            <button
+              style="background:transparent;border:1.5px solid #fecaca;color:var(--red);border-radius:30px;padding:9px 20px;font-size:.82rem;font-weight:700;cursor:pointer;transition:.2s"
+              onmouseover="this.style.background='var(--red)';this.style.color='#fff'"
+              onmouseout="this.style.background='transparent';this.style.color='var(--red)'">🗑️ Delete Account</button>
+            <button
+              style="background:transparent;border:1.5px solid var(--border);color:var(--muted);border-radius:30px;padding:9px 20px;font-size:.82rem;font-weight:700;cursor:pointer;transition:.2s"
+              onmouseover="this.style.borderColor='var(--g)';this.style.color='var(--g)'"
+              onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">📥 Download My
+              Data</button>
+            <button
+              style="background:transparent;border:1.5px solid var(--border);color:var(--muted);border-radius:30px;padding:9px 20px;font-size:.82rem;font-weight:700;cursor:pointer;transition:.2s"
+              onmouseover="this.style.borderColor='var(--g)';this.style.color='var(--g)'"
+              onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">🚫 Deactivate
+              Account</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════
+  ADDRESSES
+══════════════════════════════════ -->
+      <div class="section" id="sec-addresses">
+        <div class="page-title">
+          <h1>Delivery <em style="font-style:normal;color:var(--g)">Addresses</em> 📍</h1>
+          <p>Manage your saved delivery locations.</p>
+        </div>
+        <div class="addr-grid" id="addrGrid">
+          <div class="addr-card default">
+            <span class="addr-default-chip">Default</span>
+            <div class="addr-type">🏠 Home</div>
+            <div class="addr-name">Wanjiku Kamau</div>
+            <div class="addr-street">14 Westlands Road, Apartment 3B<br>Westlands, Nairobi 00100</div>
+            <div class="addr-phone">📱 +254 712 345 678</div>
+            <div class="addr-actions">
+              <button class="addr-btn addr-btn-edit" onclick="openAddressModal('edit',0)">✏️ Edit</button>
+              <button class="addr-btn addr-btn-del">🗑️ Delete</button>
+            </div>
+          </div>
+          <div class="addr-card">
+            <div class="addr-type">🏢 Office</div>
+            <div class="addr-name">Wanjiku Kamau</div>
+            <div class="addr-street">Kenyatta Avenue, 5th Floor<br>CBD, Nairobi 00100</div>
+            <div class="addr-phone">📱 +254 712 345 678</div>
+            <div class="addr-actions">
+              <button class="addr-btn addr-btn-edit" onclick="openAddressModal('edit',1)">✏️ Edit</button>
+              <button class="addr-btn addr-btn-del">🗑️ Delete</button>
+              <button class="addr-btn addr-btn-default">Set Default</button>
+            </div>
+          </div>
+          <div class="addr-add" onclick="openAddressModal('add')">
+            <div class="addr-add-icon">➕</div>
+            <div class="addr-add-label">Add New Address</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════
+  PAYMENT METHODS
+══════════════════════════════════ -->
+      <div class="section" id="sec-payments">
+        <div class="page-title">
+          <h1>Payment <em style="font-style:normal;color:var(--g)">Methods</em> 💳</h1>
+          <p>Manage your saved payment options.</p>
+        </div>
+        <div class="pm-grid">
+          <div class="pm-card default-pm">
+            <span class="pm-default-chip">Default</span>
+            <div class="pm-logo">📱</div>
+            <div class="pm-type">M-Pesa</div>
+            <div class="pm-num">+254 712 *** 678</div>
+            <div class="pm-exp">Safaricom · Active</div>
+            <div class="pm-actions">
+              <button class="pm-btn pm-btn-ghost">✏️ Edit</button>
+              <button class="pm-btn pm-btn-red">🗑️ Remove</button>
+            </div>
+          </div>
+          <div class="pm-card">
+            <div class="pm-logo">💳</div>
+            <div class="pm-type">Visa Card</div>
+            <div class="pm-num">•••• •••• •••• 4821</div>
+            <div class="pm-exp">Expires 09/27</div>
+            <div class="pm-actions">
+              <button class="pm-btn pm-btn-ghost">Set Default</button>
+              <button class="pm-btn pm-btn-red">🗑️ Remove</button>
+            </div>
+          </div>
+          <div class="pm-card">
+            <div class="pm-logo">💳</div>
+            <div class="pm-type">Mastercard</div>
+            <div class="pm-num">•••• •••• •••• 3301</div>
+            <div class="pm-exp">Expires 03/26</div>
+            <div class="pm-actions">
+              <button class="pm-btn pm-btn-ghost">Set Default</button>
+              <button class="pm-btn pm-btn-red">🗑️ Remove</button>
+            </div>
+          </div>
+          <div class="pm-add" onclick="showToast('Payment method form coming soon!')">
+            <div style="font-size:1.7rem;color:var(--muted)">➕</div>
+            <div style="font-size:.84rem;font-weight:700;color:var(--muted)">Add Payment Method</div>
+            <div style="font-size:.74rem;color:var(--muted)">M-Pesa, Visa, Mastercard, Bank</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr">
+            <h2>🔒 Payment Security</h2>
+          </div>
+          <div class="card-body" style="font-size:.85rem;color:var(--body);line-height:1.7">
+            <p>All payment methods are encrypted using <strong>AES-256</strong> and processed by our PCI-DSS Level 1
+              compliant partners. E-Sokoni never stores raw card numbers or M-Pesa PINs on our servers. Transactions are
+              protected by 3D Secure authentication for card payments.</p>
+            <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+              <span
+                style="background:var(--gp);color:var(--gd);padding:4px 12px;border-radius:20px;font-size:.74rem;font-weight:700">🔒
+                256-bit SSL</span>
+              <span
+                style="background:var(--gp);color:var(--gd);padding:4px 12px;border-radius:20px;font-size:.74rem;font-weight:700">✅
+                PCI-DSS</span>
+              <span
+                style="background:var(--gp);color:var(--gd);padding:4px 12px;border-radius:20px;font-size:.74rem;font-weight:700">🛡️
+                3D Secure</span>
+              <span
+                style="background:var(--gp);color:var(--gd);padding:4px 12px;border-radius:20px;font-size:.74rem;font-weight:700">📱
+                M-Pesa Verified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════
+  NOTIFICATIONS
+══════════════════════════════════ -->
+      <div class="section" id="sec-notifications">
+        <div class="page-title">
+          <h1>Notification <em style="font-style:normal;color:var(--g)">Preferences</em> 🔔</h1>
+          <p>Control exactly what you hear from us and how.</p>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-hdr">
+            <h2>📦 Orders & Delivery</h2>
+          </div>
+          <div class="card-body">
+            <div class="notif-group">
+              <div class="notif-row">
+                <div class="nr-info">
+                  <div class="nr-label">Order confirmed</div>
+                  <div class="nr-desc">Receive confirmation when your order is successfully placed</div>
+                </div>
+                <div class="toggle-wrap">
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">SMS</div>
+                  </div>
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Email</div>
+                  </div>
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Push</div>
+                  </div>
+                </div>
+              </div>
+              <div class="notif-row">
+                <div class="nr-info">
+                  <div class="nr-label">Order being prepared</div>
+                  <div class="nr-desc">Alert when our team starts packing your order</div>
+                </div>
+                <div class="toggle-wrap">
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">SMS</div>
+                  </div>
+                  <div><button class="toggle-btn off" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Email</div>
+                  </div>
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Push</div>
+                  </div>
+                </div>
+              </div>
+              <div class="notif-row">
+                <div class="nr-info">
+                  <div class="nr-label">Out for delivery</div>
+                  <div class="nr-desc">Notify me when my rider is on the way</div>
+                </div>
+                <div class="toggle-wrap">
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">SMS</div>
+                  </div>
+                  <div><button class="toggle-btn off" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Email</div>
+                  </div>
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Push</div>
+                  </div>
+                </div>
+              </div>
+              <div class="notif-row">
+                <div class="nr-info">
+                  <div class="nr-label">Order delivered</div>
+                  <div class="nr-desc">Confirmation when delivery is complete</div>
+                </div>
+                <div class="toggle-wrap">
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">SMS</div>
+                  </div>
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Email</div>
+                  </div>
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Push</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-hdr">
+            <h2>🏷️ Promotions & Offers</h2>
+          </div>
+          <div class="card-body">
+            <div class="notif-group">
+              <div class="notif-row">
+                <div class="nr-info">
+                  <div class="nr-label">Weekly deals</div>
+                  <div class="nr-desc">Fresh deals every Monday morning tailored to your buying habits</div>
+                </div>
+                <div class="toggle-wrap">
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">SMS</div>
+                  </div>
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Email</div>
+                  </div>
+                  <div><button class="toggle-btn off" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Push</div>
+                  </div>
+                </div>
+              </div>
+              <div class="notif-row">
+                <div class="nr-info">
+                  <div class="nr-label">Flash sales</div>
+                  <div class="nr-desc">Time-limited discounts on your favourite products</div>
+                </div>
+                <div class="toggle-wrap">
+                  <div><button class="toggle-btn off" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">SMS</div>
+                  </div>
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Email</div>
+                  </div>
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Push</div>
+                  </div>
+                </div>
+              </div>
+              <div class="notif-row">
+                <div class="nr-info">
+                  <div class="nr-label">New products</div>
+                  <div class="nr-desc">When new items arrive from your preferred farms</div>
+                </div>
+                <div class="toggle-wrap">
+                  <div><button class="toggle-btn off" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">SMS</div>
+                  </div>
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Email</div>
+                  </div>
+                  <div><button class="toggle-btn off" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Push</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr">
+            <h2>🏆 Loyalty & Account</h2>
+          </div>
+          <div class="card-body">
+            <div class="notif-group">
+              <div class="notif-row">
+                <div class="nr-info">
+                  <div class="nr-label">Points earned</div>
+                  <div class="nr-desc">After each qualifying purchase</div>
+                </div>
+                <div class="toggle-wrap">
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">SMS</div>
+                  </div>
+                  <div><button class="toggle-btn off" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Email</div>
+                  </div>
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Push</div>
+                  </div>
+                </div>
+              </div>
+              <div class="notif-row">
+                <div class="nr-info">
+                  <div class="nr-label">Points expiry reminder</div>
+                  <div class="nr-desc">30 days before unused points expire</div>
+                </div>
+                <div class="toggle-wrap">
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">SMS</div>
+                  </div>
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Email</div>
+                  </div>
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Push</div>
+                  </div>
+                </div>
+              </div>
+              <div class="notif-row">
+                <div class="nr-info">
+                  <div class="nr-label">Account security alerts</div>
+                  <div class="nr-desc">New login, password changes, suspicious activity</div>
+                </div>
+                <div class="toggle-wrap">
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">SMS</div>
+                  </div>
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Email</div>
+                  </div>
+                  <div><button class="toggle-btn on" onclick="toggleNotif(this)"></button>
+                    <div class="toggle-channel">Push</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════
+  SECURITY
+══════════════════════════════════ -->
+      <div class="section" id="sec-security">
+        <div class="page-title">
+          <h1>Security & <em style="font-style:normal;color:var(--g)">Privacy</em> 🔒</h1>
+          <p>Keep your account safe and control your data.</p>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-hdr">
+            <h2>🔐 Account Security</h2>
+          </div>
+          <div class="card-body">
+            <div class="security-row">
+              <div class="sr-icon green">🔑</div>
+              <div class="sr-info">
+                <div class="sr-title">Password</div>
+                <div class="sr-desc">Last changed 3 months ago · Strength: Strong</div><span class="sr-status active">●
+                  Strong</span>
+              </div><button class="btn-sec btn-sec-ghost" onclick="openPasswordModal()">Change Password</button>
+            </div>
+            <div class="security-row">
+              <div class="sr-icon gold">📱</div>
+              <div class="sr-info">
+                <div class="sr-title">Two-Factor Authentication (2FA)</div>
+                <div class="sr-desc">Add an extra layer of security with SMS verification</div><span
+                  class="sr-status enabled">✅ Enabled via SMS</span>
+              </div><button class="btn-sec btn-sec-ghost">Manage 2FA</button>
+            </div>
+            <div class="security-row">
+              <div class="sr-icon blue">📲</div>
+              <div class="sr-info">
+                <div class="sr-title">Trusted Devices</div>
+                <div class="sr-desc">2 devices are currently trusted — Chrome on Mac, Safari on iPhone</div>
+              </div><button class="btn-sec btn-sec-ghost">Review Devices</button>
+            </div>
+            <div class="security-row">
+              <div class="sr-icon red">🚨</div>
+              <div class="sr-info">
+                <div class="sr-title">Active Sessions</div>
+                <div class="sr-desc">You're signed in on 2 devices · Last activity: just now</div>
+              </div><button class="btn-sec btn-sec-red">Sign Out All Devices</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-hdr">
+            <h2>🛡️ Privacy Controls</h2>
+          </div>
+          <div class="card-body">
+            <div class="security-row">
+              <div class="sr-icon green">📊</div>
+              <div class="sr-info">
+                <div class="sr-title">Personalised Recommendations</div>
+                <div class="sr-desc">Allow E-Sokoni to use your purchase history for product suggestions</div><span
+                  class="sr-status enabled">✅ Enabled</span>
+              </div><button class="btn-sec btn-sec-ghost">Manage</button>
+            </div>
+            <div class="security-row">
+              <div class="sr-icon blue">🍪</div>
+              <div class="sr-info">
+                <div class="sr-title">Cookie Preferences</div>
+                <div class="sr-desc">Analytics and marketing cookies — currently accepting functional + analytics</div>
+              </div><button class="btn-sec btn-sec-ghost">Edit Preferences</button>
+            </div>
+            <div class="security-row">
+              <div class="sr-icon gold">📥</div>
+              <div class="sr-info">
+                <div class="sr-title">Download My Data</div>
+                <div class="sr-desc">Get a copy of all your personal data in JSON or CSV format</div>
+              </div><button class="btn-sec btn-sec-green"
+                onclick="showToast('📦 Data export requested! You will receive an email within 24 hours.')">Request
+                Export</button>
+            </div>
+            <div class="security-row">
+              <div class="sr-icon red">🗑️</div>
+              <div class="sr-info">
+                <div class="sr-title">Delete Account</div>
+                <div class="sr-desc">Permanently delete your account and all associated data</div>
+              </div><button class="btn-sec btn-sec-red">Delete Account</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr">
+            <h2>📜 Recent Login Activity</h2>
+          </div>
+          <div class="card-body" style="padding:0 20px">
+            <div
+              style="padding:12px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div>
+                <div style="font-size:.84rem;font-weight:700;color:var(--text)">Chrome on MacBook Pro</div>
+                <div style="font-size:.74rem;color:var(--muted)">Nairobi, Kenya · 2 minutes ago</div>
+              </div><span
+                style="font-size:.72rem;font-weight:700;background:var(--gp);color:var(--gd);padding:2px 9px;border-radius:20px">Current</span>
+            </div>
+            <div
+              style="padding:12px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div>
+                <div style="font-size:.84rem;font-weight:700;color:var(--text)">Safari on iPhone 15</div>
+                <div style="font-size:.74rem;color:var(--muted)">Nairobi, Kenya · Yesterday, 8:34 PM</div>
+              </div><button
+                style="font-size:.72rem;font-weight:700;background:var(--redp);color:var(--red);border:1px solid #fecaca;padding:3px 10px;border-radius:20px;cursor:pointer">Sign
+                Out</button>
+            </div>
+            <div
+              style="padding:12px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div>
+                <div style="font-size:.84rem;font-weight:700;color:var(--text)">E-Sokoni App (Android)</div>
+                <div style="font-size:.74rem;color:var(--muted)">Nairobi, Kenya · 3 days ago</div>
+              </div><button
+                style="font-size:.72rem;font-weight:700;background:var(--redp);color:var(--red);border:1px solid #fecaca;padding:3px 10px;border-radius:20px;cursor:pointer">Sign
+                Out</button>
+            </div>
+            <div
+              style="padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div>
+                <div style="font-size:.84rem;font-weight:700;color:var(--text)">Chrome on Windows</div>
+                <div style="font-size:.74rem;color:var(--muted)">Nairobi, Kenya · 1 week ago</div>
+              </div><button
+                style="font-size:.72rem;font-weight:700;background:var(--redp);color:var(--red);border:1px solid #fecaca;padding:3px 10px;border-radius:20px;cursor:pointer">Sign
+                Out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════
+  REFERRAL
+══════════════════════════════════ -->
+      <div class="section" id="sec-referral">
+        <div class="page-title">
+          <h1>Refer a <em style="font-style:normal;color:var(--purple)">Friend</em> 🎁</h1>
+          <p>Share E-Sokoni and earn KSh 200 for every friend who completes their first order.</p>
+        </div>
+        <div class="referral-hero">
+          <h2>Give KSh 200, Get KSh 200</h2>
+          <p>Your friend gets KSh 200 off their first order. You get KSh 200 in store credit when they complete it.
+            Everyone wins 🎉</p>
+          <div class="referral-code-box">
+            <span class="ref-code">WANJIKU200</span>
+            <button class="ref-copy" onclick="copyCode()">📋 Copy</button>
+          </div>
+        </div>
+        <div class="ref-stats">
+          <div class="ref-stat">
+            <div class="ref-stat-val" style="color:var(--purple)">3</div>
+            <div class="ref-stat-label">Friends referred</div>
+          </div>
+          <div class="ref-stat">
+            <div class="ref-stat-val" style="color:var(--g)">KSh 600</div>
+            <div class="ref-stat-label">Total earned</div>
+          </div>
+          <div class="ref-stat">
+            <div class="ref-stat-val" style="color:var(--goldd)">2</div>
+            <div class="ref-stat-label">Pending referrals</div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-hdr">
+            <h2>📤 Share Your Link</h2>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button
+                style="background:#25d366;color:#fff;border:none;border-radius:30px;padding:10px 20px;font-size:.83rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px;transition:.2s"
+                onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'"
+                onclick="showToast('Opening WhatsApp...')">📱 Share on WhatsApp</button>
+              <button
+                style="background:#1877f2;color:#fff;border:none;border-radius:30px;padding:10px 20px;font-size:.83rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px;transition:.2s"
+                onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'"
+                onclick="showToast('Opening Facebook...')">👍 Share on Facebook</button>
+              <button
+                style="background:#1da1f2;color:#fff;border:none;border-radius:30px;padding:10px 20px;font-size:.83rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px;transition:.2s"
+                onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'"
+                onclick="showToast('Opening Twitter...')">🐦 Share on Twitter</button>
+              <button
+                style="background:var(--bg);color:var(--body);border:1.5px solid var(--border);border-radius:30px;padding:10px 20px;font-size:.83rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px;transition:.2s"
+                onmouseover="this.style.borderColor='var(--g)';this.style.color='var(--g)'"
+                onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--body)'"
+                onclick="copyCode()">🔗 Copy Link</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr">
+            <h2>👥 Referral History</h2>
+          </div>
+          <div class="card-body" style="padding:0 20px">
+            <div class="ref-history" id="refHistory"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════
+  SUPPORT
+══════════════════════════════════ -->
+      <div class="section" id="sec-support">
+        <div class="page-title">
+          <h1>Help & <em style="font-style:normal;color:var(--g)">Support</em> 🎧</h1>
+          <p>We're here for you — 7 days a week, 7 AM to 9 PM EAT.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px" id="contactCards">
+          <div class="card" style="padding:20px;text-align:center;cursor:pointer;transition:.2s"
+            onmouseover="this.style.borderColor='var(--gl)';this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.borderColor='var(--border)';this.style.transform=''"
+            onclick="showToast('Opening WhatsApp chat...')">
+            <div style="font-size:2rem;margin-bottom:10px">💬</div>
+            <div style="font-weight:800;color:var(--text);margin-bottom:4px">WhatsApp</div>
+            <div style="font-size:.78rem;color:var(--muted)">+254 700 123 456<br>Avg response: 8 min</div>
+          </div>
+          <div class="card" style="padding:20px;text-align:center;cursor:pointer;transition:.2s"
+            onmouseover="this.style.borderColor='var(--gl)';this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.borderColor='var(--border)';this.style.transform=''"
+            onclick="showToast('Opening email...')">
+            <div style="font-size:2rem;margin-bottom:10px">📧</div>
+            <div style="font-weight:800;color:var(--text);margin-bottom:4px">Email</div>
+            <div style="font-size:.78rem;color:var(--muted)">support@esokoni.co.ke<br>Response within 4 hrs</div>
+          </div>
+          <div class="card" style="padding:20px;text-align:center;cursor:pointer;transition:.2s"
+            onmouseover="this.style.borderColor='var(--gl)';this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.borderColor='var(--border)';this.style.transform=''"
+            onclick="showToast('Starting live chat...')">
+            <div style="font-size:2rem;margin-bottom:10px">💬</div>
+            <div style="font-weight:800;color:var(--text);margin-bottom:4px">Live Chat</div>
+            <div style="font-size:.78rem;color:var(--muted)">Available now · 0 wait<br>In-app chat support</div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-hdr">
+            <h2>❓ Frequently Asked Questions</h2>
+          </div>
+          <div class="card-body">
+            <div id="faqList"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr">
+            <h2>📚 Quick Links</h2>
+          </div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <a href="policy.html"
+                style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--bg);border-radius:var(--rs);color:var(--body);transition:.2s;text-decoration:none"
+                onmouseover="this.style.background='var(--gxp)';this.style.color='var(--g)'"
+                onmouseout="this.style.background='var(--bg)';this.style.color='var(--body)'"><span
+                  style="font-size:1.1rem">🔄</span><span style="font-size:.84rem;font-weight:600">Returns &amp; Refunds
+                  Policy</span></a>
+              <a href="terms.html"
+                style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--bg);border-radius:var(--rs);color:var(--body);transition:.2s;text-decoration:none"
+                onmouseover="this.style.background='var(--gxp)';this.style.color='var(--g)'"
+                onmouseout="this.style.background='var(--bg)';this.style.color='var(--body)'"><span
+                  style="font-size:1.1rem">📜</span><span style="font-size:.84rem;font-weight:600">Terms of
+                  Service</span></a>
+              <a href="privacy.html"
+                style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--bg);border-radius:var(--rs);color:var(--body);transition:.2s;text-decoration:none"
+                onmouseover="this.style.background='var(--gxp)';this.style.color='var(--g)'"
+                onmouseout="this.style.background='var(--bg)';this.style.color='var(--body)'"><span
+                  style="font-size:1.1rem">🔒</span><span style="font-size:.84rem;font-weight:600">Privacy
+                  Policy</span></a>
+              <a href="index.html#delivery"
+                style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--bg);border-radius:var(--rs);color:var(--body);transition:.2s;text-decoration:none"
+                onmouseover="this.style.background='var(--gxp)';this.style.color='var(--g)'"
+                onmouseout="this.style.background='var(--bg)';this.style.color='var(--body)'"><span
+                  style="font-size:1.1rem">🚚</span><span style="font-size:.84rem;font-weight:600">Delivery
+                  Information</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main><!-- /main -->
+  </div><!-- /page-shell -->
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">✅ Saved!</div>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+
+  <script src="JS/sync.js"></script>
+  <script>
+    /* ═══════════════════════════════════════
+       DATA
+    ═══════════════════════════════════════ */
+    const USER = JSON.parse(localStorage.getItem('currentUser')) || {
+      fname: 'Wanjiku', lname: 'Kamau', email: 'wanjiku@gmail.com',
+      phone: '+254 712 345 678', tier: 'Gold', points: 12450
+    };
+
+    const MONTHLY_SPEND = [18200, 22400, 19800, 25600, 21300, 28900, 23400, 19800, 31200, 27600, 24100, 29300];
+    const WEEKLY_SPEND = [4200, 6800, 5100, 7200, 4900, 8100, 5600, 7400, 6200, 8900, 7100, 6500];
+    const MONTHLY_SAVE = [1200, 1800, 1600, 2200, 1900, 2400, 2100, 1700, 2800, 2400, 2200, 2600];
+    const CAT_LABELS = ['Fresh Produce', 'Meat & Fish', 'Dairy & Eggs', 'Bakery', 'Pantry', 'Beverages'];
+    const CAT_VALS = [35, 22, 18, 8, 12, 5];
+    const CAT_COLORS = ['#52b788', '#2d6a4f', '#40916c', '#e4c465', '#95d5b2', '#b7e4c7'];
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const WEEKS = ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9', 'W10', 'W11', 'W12'];
+
+    const ORDERS = [
+      {
+        id: 'ESK-92041', date: '19 May 2025', status: 'delivered', total: 3480, items: [
+          { name: 'Hass Avocados', img: 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=80&q=70' },
+          { name: 'Strawberries', img: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=80&q=70' },
+          { name: 'Sourdough Loaf', img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=80&q=70' },
+          { name: 'Beef Sirloin', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=80&q=70' },
+        ], itemCount: 7, track: [true, true, true, true]
+      },
+      {
+        id: 'ESK-91876', date: '14 May 2025', status: 'delivered', total: 2190, items: [
+          { name: 'Free-Range Eggs', img: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=80&q=70' },
+          { name: 'Greek Yogurt', img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=80&q=70' },
+          { name: 'Whole Milk', img: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=80&q=70' },
+        ], itemCount: 4, track: [true, true, true, true]
+      },
+      {
+        id: 'ESK-91234', date: '22 May 2025', status: 'transit', total: 4650, items: [
+          { name: 'Rainbow Carrots', img: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=80&q=70' },
+          { name: 'Almond Butter', img: 'https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=80&q=70' },
+        ], itemCount: 6, track: [true, true, true, false]
+      },
+      {
+        id: 'ESK-90998', date: '22 May 2025', status: 'pending', total: 1820, items: [
+          { name: 'Dark Chocolate', img: 'https://images.unsplash.com/photo-1606312619070-d48b8c7e6888?w=80&q=70' },
+        ], itemCount: 3, track: [true, false, false, false]
+      },
+      {
+        id: 'ESK-89201', date: '3 May 2025', status: 'cancelled', total: 2340, items: [
+          { name: 'Hass Avocados', img: 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=80&q=70' },
+        ], itemCount: 5, track: [true, false, false, false]
+      },
+    ];
+
+    const SAVED_ITEMS = JSON.parse(localStorage.getItem('savedItems')) || [
+      { id: 5, name: 'Free-Range Eggs (Tray of 30)', cat: 'Dairy', weight: 'Tray 30', price: 320, img: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=120&q=70' },
+      { id: 6, name: 'Greek Yogurt 500ml', cat: 'Dairy', weight: '500ml', price: 250, img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=120&q=70' },
+    ];
+
+    const PTS_HISTORY = [
+      { type: 'earn', desc: 'Order #ESK-92041', date: '19 May 2025', pts: 418 },
+      { type: 'bonus', desc: 'Weekly Organic Bonus', date: '17 May 2025', pts: 200 },
+      { type: 'earn', desc: 'Order #ESK-91876', date: '14 May 2025', pts: 263 },
+      { type: 'redeem', desc: 'Redeemed on Order', date: '10 May 2025', pts: -500 },
+      { type: 'earn', desc: 'Order #ESK-91100', date: '6 May 2025', pts: 312 },
+      { type: 'bonus', desc: 'Referral Bonus', date: '2 May 2025', pts: 200 },
+    ];
+
+    const REF_HISTORY = [
+      { name: 'James Mwangi', date: '12 May 2025', status: 'completed', reward: 'KSh 200' },
+      { name: 'Amina Hassan', date: '28 Apr 2025', status: 'completed', reward: 'KSh 200' },
+      { name: 'Peter Njoroge', date: '15 Apr 2025', status: 'completed', reward: 'KSh 200' },
+      { name: 'Grace Achieng', date: '20 May 2025', status: 'pending', reward: 'Pending' },
+      { name: 'David Kimani', date: '21 May 2025', status: 'pending', reward: 'Pending' },
+    ];
+
+    const FAQS = [
+      { q: 'How do I track my order?', a: 'Go to My Orders and click any active order. You\'ll see a live tracking map and delivery status updates. You\'ll also receive SMS and push notifications at each stage.' },
+      { q: 'What is the refund timeline for M-Pesa?', a: 'M-Pesa refunds are processed within 1–3 business days. You\'ll receive an SMS confirmation once the funds are reversed. For urgent cases, contact our support team on WhatsApp.' },
+      { q: 'How do I redeem my loyalty points?', a: 'At checkout, toggle "Use my points" in the payment section. The maximum redemption per order is 20% of order value. 100 points = KSh 1.' },
+      { q: 'Can I change my delivery slot after ordering?', a: 'You can change your delivery slot up to 2 hours before the slot begins. Go to Orders → View Order → Change Slot. If the slot has passed, contact support.' },
+      { q: 'What happens if an item I ordered is out of stock?', a: 'We may offer a suitable substitution. You\'ll be notified by SMS/app and can accept or decline. If declined, you\'ll receive a refund for that item within 24 hours.' },
+      { q: 'How do I cancel an order?', a: 'Orders can be cancelled free within 30 minutes of placement. After that, a KSh 100 fee applies. Orders cannot be cancelled once dispatched. Go to Orders → Cancel Order.' },
+    ];
+
+    /* ═══════════════════════════════════════
+       INIT
+    ═══════════════════════════════════════ */
+    document.addEventListener('DOMContentLoaded', () => {
+      initUser();
+      updateCartBadge();
+      renderRecentOrders();
+      renderOrdersList();
+      renderSavedItems();
+      renderPtsHistory();
+      renderRefHistory();
+      renderFAQs();
+      initCharts();
+      initHeatmap();
+      animateCounters();
+      setGreeting();
+    });
+
+    function initUser() {
+      const ini = (USER.fname[0] + USER.lname[0]).toUpperCase();
+      document.getElementById('sbAvatar').textContent = ini;
+      document.getElementById('sbName').textContent = USER.fname + ' ' + USER.lname;
+      document.getElementById('sbTier').textContent = USER.tier || 'Silver';
+      const pointsText = (USER.points || 12450).toLocaleString();
+      document.getElementById('sbPts').textContent = pointsText;
+      if (document.getElementById('tickerPts')) document.getElementById('tickerPts').textContent = pointsText;
+      if (document.getElementById('loyaltyPtsBig')) document.getElementById('loyaltyPtsBig').textContent = pointsText;
+      document.getElementById('profileAvatar').textContent = ini;
+      document.getElementById('profileName').textContent = USER.fname + ' ' + USER.lname;
+      document.getElementById('profileEmail').textContent = USER.email + ' · Member since March 2023';
+      document.getElementById('greetName').textContent = USER.fname;
+      if (document.getElementById('fFirstName')) {
+        document.getElementById('fFirstName').value = USER.fname;
+        document.getElementById('fLastName').value = USER.lname;
+        document.getElementById('fEmail').value = USER.email;
+      }
+    }
+
+    function setGreeting() {
+      const h = new Date().getHours();
+      const g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+      document.querySelector('#sec-dashboard .page-title h1').innerHTML =
+        g + ', <span id="greetName">' + USER.fname + '</span> ' + (h < 12 ? '☀️' : h < 17 ? '🌤️' : '🌙');
+    }
+
+    function updateCartBadge() {
+      const items = JSON.parse(localStorage.getItem('cartItems')) || [];
+      const qty = items.reduce((s, i) => s + (i.qty || 0), 0);
+      document.getElementById('cartBadge').textContent = qty;
+      if (typeof syncAccountPage === 'function') syncAccountPage();
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION ROUTING
+    ═══════════════════════════════════════ */
+    function showSection(id, el) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.sb-item').forEach(s => s.classList.remove('active'));
+      document.getElementById('sec-' + id).classList.add('active');
+      if (el) el.classList.add('active');
+      if (window.innerWidth <= 768) closeSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (id === 'dashboard' && window._chartsInited) {
+        setTimeout(() => { window._spendChart && window._spendChart.update(); }, 50);
+      }
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('sidebarOverlay').classList.toggle('open');
+    }
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('open');
+    }
+
+    /* ═══════════════════════════════════════
+       ANIMATED COUNTERS
+    ═══════════════════════════════════════ */
+    function animateCounters() {
+      document.querySelectorAll('.stat-val[data-count]').forEach(el => {
+        const target = parseInt(el.dataset.count);
+        const prefix = el.dataset.prefix || '';
+        const dur = 1400;
+        const step = 16;
+        const inc = target / (dur / step);
+        let current = 0;
+        const timer = setInterval(() => {
+          current = Math.min(current + inc, target);
+          el.textContent = prefix + Math.floor(current).toLocaleString();
+          if (current >= target) clearInterval(timer);
+        }, step);
+      });
+    }
+
+    /* ═══════════════════════════════════════
+       CHARTS
+    ═══════════════════════════════════════ */
+    function initCharts() {
+      if (window._chartsInited) return;
+      window._chartsInited = true;
+      buildSpendingChart('monthly');
+      buildDonutChart();
+      buildSavingsChart();
+    }
+
+    function buildSpendingChart(type) {
+      const ctx = document.getElementById('spendingChart');
+      if (!ctx) return;
+      if (window._spendChart) window._spendChart.destroy();
+      const isCat = type === 'category';
+      const labels = isCat ? CAT_LABELS : type === 'weekly' ? WEEKS : MONTHS;
+      const data = isCat ? CAT_VALS : type === 'weekly' ? WEEKLY_SPEND : MONTHLY_SPEND;
+      if (isCat) {
+        window._spendChart = new Chart(ctx, {
+          type: 'bar',
+          data: { labels, datasets: [{ data, backgroundColor: CAT_COLORS, borderRadius: 8, borderSkipped: false }] },
+          options: {
+            responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' KSh ' + c.raw.toLocaleString() } } },
+            scales: { y: { beginAtZero: true, ticks: { callback: v => v + '%', font: { size: 11 } }, grid: { color: 'rgba(0,0,0,.05)' } }, x: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+          }
+        });
+      } else {
+        window._spendChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels, datasets: [{
+              label: 'Spending (KSh)', data,
+              borderColor: '#2d6a4f', backgroundColor: 'rgba(45,106,79,.08)',
+              tension: .4, fill: true, pointBackgroundColor: '#2d6a4f',
+              pointRadius: 4, pointHoverRadius: 7, borderWidth: 2.5
+            }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' KSh ' + c.raw.toLocaleString() } } },
+            scales: { y: { beginAtZero: false, ticks: { callback: v => 'KSh ' + (v / 1000) + 'k', font: { size: 11 } }, grid: { color: 'rgba(0,0,0,.05)' } }, x: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+          }
+        });
+      }
+    }
+
+    function buildDonutChart() {
+      const ctx = document.getElementById('donutChart');
+      if (!ctx) return;
+      window._donutChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: { labels: CAT_LABELS, datasets: [{ data: CAT_VALS, backgroundColor: CAT_COLORS, borderWidth: 0, hoverOffset: 6 }] },
+        options: {
+          responsive: true, maintainAspectRatio: false, cutout: '72%',
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.label + ': ' + c.raw + '%' } } }
+        }
+      });
+      const leg = document.getElementById('donutLegend');
+      if (leg) leg.innerHTML = CAT_LABELS.map((l, i) =>
+        `<div class="dl-item"><span class="dl-dot" style="background:${CAT_COLORS[i]}"></span>${l}<span class="dl-val">${CAT_VALS[i]}%</span></div>`
+      ).join('');
+    }
+
+    function buildSavingsChart() {
+      const ctx = document.getElementById('savingsChart');
+      if (!ctx) return;
+      const last6spend = MONTHLY_SPEND.slice(-6);
+      const last6save = MONTHLY_SAVE.slice(-6);
+      const last6months = MONTHS.slice(-6);
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: last6months, datasets: [
+            { label: 'Spent (KSh)', data: last6spend, backgroundColor: 'rgba(45,106,79,.7)', borderRadius: 6, borderSkipped: false },
+            { label: 'Saved (KSh)', data: last6save, backgroundColor: 'rgba(228,196,101,.8)', borderRadius: 6, borderSkipped: false }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } },
+            tooltip: { callbacks: { label: c => ' KSh ' + c.raw.toLocaleString() } }
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { callback: v => 'KSh ' + (v / 1000) + 'k', font: { size: 11 } }, grid: { color: 'rgba(0,0,0,.05)' } },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          },
+          barPercentage: .55, categoryPercentage: .7
+        }
+      });
+    }
+
+    function switchChart(type, btn) {
+      document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      buildSpendingChart(type);
+    }
+
+    /* ═══════════════════════════════════════
+       HEATMAP
+    ═══════════════════════════════════════ */
+    function initHeatmap() {
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const values = [2200, 3100, 5800, 2900, 4100, 6200, 3400];
+      const maxV = Math.max(...values);
+      const bars = document.getElementById('heatmapBars');
+      const labels = document.getElementById('heatmapLabels');
+      if (!bars) return;
+      bars.innerHTML = days.map((d, i) => {
+        const pct = (values[i] / maxV) * 100;
+        const alpha = 0.25 + (pct / 100) * 0.75;
+        const isWed = d === 'Wed';
+        return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+      <div style="font-size:.68rem;font-weight:700;color:var(--gd)">KSh ${(values[i] / 1000).toFixed(1)}k</div>
+      <div style="width:100%;background:rgba(45,106,79,${alpha});border-radius:6px;height:${pct * .65 + 20}px;transition:.5s;${isWed ? 'outline:2px solid var(--gold)' : ''}"></div>
+    </div>`;
+      }).join('');
+      labels.innerHTML = days.map(d =>
+        `<div style="flex:1;text-align:center;font-size:.72rem;font-weight:700;color:${d === 'Wed' ? 'var(--goldd)' : 'var(--muted)'}">${d}</div>`
+      ).join('');
+    }
+
+    /* ═══════════════════════════════════════
+       RENDER FUNCTIONS
+    ═══════════════════════════════════════ */
+    const STATUS_MAP = {
+      delivered: ['status-delivered', 'Delivered ✅'],
+      pending: ['status-pending', 'Pending ⏳'],
+      transit: ['status-transit', 'Out for Delivery 🚚'],
+      cancelled: ['status-cancelled', 'Cancelled ❌']
+    };
+
+    function renderRecentOrders() {
+      const el = document.getElementById('recentOrdersList');
+      if (!el) return;
+      el.innerHTML = ORDERS.slice(0, 4).map(o => {
+        const [cls, label] = STATUS_MAP[o.status];
+        return `<div class="order-row">
+      <div class="order-img"><img src="${o.items[0].img}" alt="${o.items[0].name}" loading="lazy"></div>
+      <div class="order-info">
+        <div class="order-num">#${o.id}</div>
+        <div class="order-date">${o.date} · ${o.itemCount} items</div>
+      </div>
+      <span class="status-chip ${cls}">${label}</span>
+      <div class="order-total">KSh ${o.total.toLocaleString()}</div>
+    </div>`;
+      }).join('');
+    }
+
+    function renderOrdersList(filter = 'all') {
+      const el = document.getElementById('ordersList');
+      if (!el) return;
+      const filtered = filter === 'all' ? ORDERS :
+        filter === 'active' ? ORDERS.filter(o => o.status === 'pending' || o.status === 'transit') :
+          ORDERS.filter(o => o.status === filter);
+      if (!filtered.length) { el.innerHTML = `<div class="empty-state"><div class="es-icon">📦</div><h2 class="es-title">No orders here</h2><p class="es-sub">No ${filter} orders found.</p></div>`; return; }
+      const trackLabels = ['Order Placed', 'Being Prepared', 'Out for Delivery', 'Delivered'];
+      el.innerHTML = filtered.map(o => {
+        const [cls, label] = STATUS_MAP[o.status];
+        const imgs = o.items.slice(0, 3).map(i => `<div class="oc-item-img"><img src="${i.img}" alt="${i.name}" loading="lazy"></div>`).join('');
+        const more = o.itemCount > 3 ? `<div class="oc-more">+${o.itemCount - 3}</div>` : '';
+        const lines = o.track.map((done, i) => {
+          const isLast = i === o.track.length - 1;
+          const isCurr = done && (!o.track[i + 1]);
+          const dotCls = isCurr ? 'current' : done ? 'done' : '';
+          const lineCls = done && !isLast ? 'done' : '';
+          const icon = done ? (isCurr ? ['📋', '🏪', '🚚', '✅'][i] : '✓') : ['📋', '🏪', '🚚', '🏠'][i];
+          return (isLast ? '' : `<div class="ts-line ${lineCls}"></div>`) +
+            `<div class="ts ${done ? 'done' : ''}"><div class="ts-dot ${dotCls}">${icon}</div><div class="ts-label">${trackLabels[i]}</div></div>`;
+        }).reverse().join('');
+        return `<div class="order-card">
+      <div class="oc-hdr">
+        <div><div class="oc-num">#${o.id}</div><div class="oc-date">${o.date}</div></div>
+        <span class="status-chip ${cls}">${label}</span>
+      </div>
+      <div class="oc-body">
+        <div class="oc-items">${imgs}${more}</div>
+        ${o.status !== 'cancelled' ? `<div class="track-steps">${o.track.map((done, i) => {
+          const isCurr = done && !o.track[i + 1];
+          const dotCls = isCurr ? 'current' : done ? 'done' : '';
+          const icon = done ? (isCurr ? ['📋', '🏪', '🚚', '✅'][i] : '✓') : ['📋', '🏪', '🚚', '🏠'][i];
+          return `<div class="ts ${done ? 'done' : ''}"><div class="ts-dot ${dotCls}">${icon}</div><div class="ts-label">${trackLabels[i]}</div></div>`
+            + (i < 3 ? `<div class="ts-line ${done && o.track[i + 1] ? 'done' : ''}"></div>` : '');
+        }).join('')}</div>` : ''}
+        <div class="oc-footer">
+          <div><div class="oc-total">KSh ${o.total.toLocaleString()}</div><div class="oc-items-count">${o.itemCount} items</div></div>
+          <div class="oc-actions">
+            ${o.status === 'delivered' ? `<button class="oc-btn oc-btn-solid" onclick="showToast('🛒 Items added to cart!')">Reorder</button>` : ''}
+            <button class="oc-btn oc-btn-ghost" onclick="showToast('Receipt downloaded!')">Receipt</button>
+            ${o.status !== 'cancelled' ? `<button class="oc-btn oc-btn-ghost" onclick="showToast('Support ticket opened for #${o.id}')">Help</button>` : ''}
+          </div>
+        </div>
+      </div>
+    </div>`;
+      }).join('');
+    }
+
+    function filterOrders(f, btn) {
+      document.querySelectorAll('.of-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderOrdersList(f);
+    }
+
+    function renderSavedItems() {
+      const el = document.getElementById('savedItemsList');
+      if (!el) return;
+      const items = JSON.parse(localStorage.getItem('savedItems')) || SAVED_ITEMS;
+      if (!items.length) {
+        el.innerHTML = `<div class="empty-state"><div class="es-icon">💾</div><h2 class="es-title">Nothing saved yet</h2><p class="es-sub">Browse products and tap 💾 Save to add items here.</p><a href="index.html#shop"><button style="background:var(--g);color:#fff;border:none;border-radius:30px;padding:10px 24px;font-size:.85rem;font-weight:700;cursor:pointer">🛍️ Start Shopping</button></a></div>`;
+        return;
+      }
+      el.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px">${items.map(item => `
+    <div class="card" style="overflow:visible">
+      <div style="height:140px;overflow:hidden;border-radius:14px 14px 0 0;background:var(--bg)">
+        <img src="${item.img}" alt="${item.name}" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div style="padding:14px">
+        <div style="font-size:.72rem;color:var(--g);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px">${item.cat}</div>
+        <div style="font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:3px">${item.name}</div>
+        <div style="font-size:.8rem;color:var(--muted);margin-bottom:10px">${item.weight}</div>
+        <div style="font-size:1rem;font-weight:800;color:var(--gd);margin-bottom:10px">KSh ${item.price.toLocaleString()}</div>
+        <button style="width:100%;background:var(--g);color:#fff;border:none;border-radius:20px;padding:7px;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s" onmouseover="this.style.background='var(--gd)'" onmouseout="this.style.background='var(--g)'" onclick="moveToCart(${item.id})">🛒 Add to Cart</button>
+      </div>
+    </div>`).join('')}</div>`;
+    }
+
+    function moveToCart(id) {
+      let saved = JSON.parse(localStorage.getItem('savedItems')) || [];
+      const item = saved.find(i => String(i.id) === String(id)) || SAVED_ITEMS.find(i => String(i.id) === String(id));
+      if (!item) return;
+      let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+      const ex = cart.find(i => String(i.id) === String(id));
+      if (ex) ex.qty++; else cart.push({ ...item, qty: 1, tag: null, stars: '★★★★☆', origin: 'Kenya' });
+      saved = saved.filter(i => String(i.id) !== String(id));
+      localStorage.setItem('cartItems', JSON.stringify(cart));
+      localStorage.setItem('savedItems', JSON.stringify(saved));
+      updateCartBadge();
+      renderSavedItems();
+      showToast('✅ Added to cart!');
+    }
+
+    function renderPtsHistory() {
+      const el = document.getElementById('ptsHistory');
+      if (!el) return;
+      const iconMap = { earn: '🛒', redeem: '💎', bonus: '⭐' };
+      el.innerHTML = PTS_HISTORY.map(p => `
+    <div class="ph-row">
+      <div class="ph-icon ${p.type}">${iconMap[p.type]}</div>
+      <div class="ph-info"><div class="ph-desc">${p.desc}</div><div class="ph-date">${p.date}</div></div>
+      <div class="ph-pts ${p.type}">${p.pts > 0 ? '+' : ''}${p.pts.toLocaleString()} pts</div>
+    </div>`).join('');
+    }
+
+    function renderRefHistory() {
+      const el = document.getElementById('refHistory');
+      if (!el) return;
+      el.innerHTML = REF_HISTORY.map(r => {
+        const ini = (r.name.split(' ').map(w => w[0]).join('')).toUpperCase();
+        const statusCls = r.status === 'completed' ? 'color:var(--g)' : 'color:var(--goldd)';
+        return `<div class="rh-row">
+      <div class="rh-avatar">${ini}</div>
+      <div class="rh-info"><div class="rh-name">${r.name}</div><div class="rh-date">${r.date} · <span style="${statusCls};font-weight:700;font-size:.72rem">${r.status}</span></div></div>
+      <div class="rh-reward">${r.reward}</div>
+    </div>`;
+      }).join('');
+    }
+
+    function renderFAQs() {
+      const el = document.getElementById('faqList');
+      if (!el) return;
+      el.innerHTML = FAQS.map((f, i) => `
+    <div style="border:1px solid var(--border);border-radius:var(--rs);margin-bottom:8px;overflow:hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;font-size:.86rem;font-weight:700;color:var(--text);cursor:pointer;transition:.2s;background:var(--card)" onclick="toggleFaq(this)" onmouseover="this.style.background='var(--gxp)'" onmouseout="this.style.background='var(--card)'">
+        ${f.q} <span style="font-size:.7rem;color:var(--muted);transition:.25s;flex-shrink:0">▼</span>
+      </div>
+      <div style="max-height:0;overflow:hidden;transition:.35s;background:var(--bg);font-size:.84rem;color:var(--body);line-height:1.65;padding:0 16px">
+        ${f.a}
+      </div>
+    </div>`).join('');
+    }
+
+    function toggleFaq(btn) {
+      const body = btn.nextElementSibling;
+      const chev = btn.querySelector('span');
+      const isOpen = body.style.maxHeight && body.style.maxHeight !== '0px';
+      body.style.maxHeight = isOpen ? '0' : '300px';
+      body.style.padding = isOpen ? '0 16px' : '14px 16px';
+      if (chev) chev.style.transform = isOpen ? '' : 'rotate(180deg)';
+    }
+
+    /* ═══════════════════════════════════════
+       ACTIONS
+    ═══════════════════════════════════════ */
+    function saveProfile() {
+      const fn = document.getElementById('fFirstName');
+      const ln = document.getElementById('fLastName');
+      const em = document.getElementById('fEmail');
+      if (!fn) return;
+      const updated = { ...USER, fname: fn.value.trim(), lname: ln.value.trim(), email: em.value.trim() };
+      localStorage.setItem('currentUser', JSON.stringify(updated));
+      document.getElementById('sbName').textContent = updated.fname + ' ' + updated.lname;
+      document.getElementById('profileName').textContent = updated.fname + ' ' + updated.lname;
+      const ini = (updated.fname[0] + updated.lname[0]).toUpperCase();
+      document.getElementById('sbAvatar').textContent = ini;
+      document.getElementById('profileAvatar').textContent = ini;
+      showToast('✅ Profile saved!');
+    }
+
+    function toggleDiet(el) {
+      const isActive = el.style.background === 'rgb(216, 243, 220)' || el.style.background === 'var(--gp)' || el.classList.contains('active-diet');
+      if (isActive) {
+        el.style.background = '';
+        el.style.color = 'var(--muted)';
+        el.style.border = '1px solid var(--border)';
+        el.classList.remove('active-diet');
+      } else {
+        el.style.background = 'var(--gp)';
+        el.style.color = 'var(--gd)';
+        el.style.border = 'none';
+        el.classList.add('active-diet');
+      }
+    }
+
+    function toggleNotif(btn) {
+      btn.classList.toggle('on');
+      btn.classList.toggle('off');
+      showToast(btn.classList.contains('on') ? '🔔 Notification enabled' : '🔕 Notification disabled');
+    }
+
+    function copyCode() {
+      navigator.clipboard.writeText('WANJIKU200').catch(() => { });
+      showToast('✅ Code WANJIKU200 copied!');
+    }
+
+    function logout() {
+      if (confirm('Sign out of E-Sokoni?')) {
+        localStorage.removeItem('currentUser');
+        window.location.href = 'index.html';
+      }
+    }
+
+    /* ═══════════════════════════════════════
+       MODALS
+    ═══════════════════════════════════════ */
+    function openModal(html) {
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('modalOverlay').classList.add('open');
+      document.getElementById('modalBox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.getElementById('modalBox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    function openPasswordModal() {
+      openModal(`
+    <h2 class="modal-title">🔑 Change Password</h2>
+    <p class="modal-sub">Choose a strong password you haven't used before.</p>
+    <div class="form-field" style="margin-bottom:12px"><label class="form-label">Current Password</label><input class="form-input" type="password" placeholder="••••••••"></div>
+    <div class="form-field" style="margin-bottom:12px"><label class="form-label">New Password</label><input class="form-input" type="password" placeholder="••••••••" id="newPw" oninput="checkPwStrength(this.value)">
+      <div id="pwStrength" style="height:4px;background:var(--border);border-radius:2px;margin-top:6px;overflow:hidden"><div id="pwStrengthBar" style="height:100%;width:0;transition:.4s;border-radius:2px"></div></div>
+      <div id="pwStrengthLabel" style="font-size:.72rem;color:var(--muted);margin-top:3px"></div>
+    </div>
+    <div class="form-field" style="margin-bottom:16px"><label class="form-label">Confirm New Password</label><input class="form-input" type="password" placeholder="••••••••"></div>
+    <button class="btn-save" style="width:100%" onclick="showToast('🔑 Password updated!');closeModal()">Update Password</button>`);
+    }
+
+    function checkPwStrength(v) {
+      const bar = document.getElementById('pwStrengthBar');
+      const label = document.getElementById('pwStrengthLabel');
+      if (!bar) return;
+      let score = 0;
+      if (v.length >= 8) score++;
+      if (/[A-Z]/.test(v)) score++;
+      if (/[0-9]/.test(v)) score++;
+      if (/[^A-Za-z0-9]/.test(v)) score++;
+      const cfg = [['0%', ''], ['25%', 'Weak', '#dc2626'], ['50%', 'Fair', '#f59e0b'], ['75%', 'Good', '#3b82f6'], ['100%', 'Strong', '#2d6a4f']];
+      bar.style.width = cfg[score][0];
+      bar.style.background = cfg[score][2] || '';
+      label.textContent = cfg[score][1] || '';
+      label.style.color = cfg[score][2] || '';
+    }
+
+    function openRedeemModal() {
+      openModal(`
+    <h2 class="modal-title">💎 Redeem Points</h2>
+    <p class="modal-sub">You have <strong>12,450 points</strong> = KSh 124.50</p>
+    <div style="background:var(--gxp);border-radius:10px;padding:14px;margin-bottom:16px;font-size:.84rem;color:var(--gd)">
+      <strong>How it works:</strong> 100 points = KSh 1. Max redemption per order is 20% of order value. Minimum: 500 points.
+    </div>
+    <div class="form-field" style="margin-bottom:16px">
+      <label class="form-label">Points to Redeem</label>
+      <input class="form-input" type="number" min="500" max="12450" step="100" value="1000" id="redeemAmt" oninput="updateRedeem(this.value)">
+      <div class="form-hint" id="redeemVal">= KSh 10.00 off your next order</div>
+    </div>
+    <button class="btn-save" style="width:100%" onclick="showToast('🎉 Points will be applied at checkout!');closeModal()">Apply Points to Next Order</button>`);
+    }
+
+    function updateRedeem(v) {
+      const el = document.getElementById('redeemVal');
+      if (el) el.textContent = '= KSh ' + (parseInt(v) / 100).toFixed(2) + ' off your next order';
+    }
+
+    function openAddressModal(mode, idx) {
+      openModal(`
+    <h2 class="modal-title">${mode === 'add' ? '➕ Add New Address' : '✏️ Edit Address'}</h2>
+    <p class="modal-sub">Your delivery address will be saved securely.</p>
+    <div class="form-grid" style="gap:12px">
+      <div class="form-field"><label class="form-label">Full Name</label><input class="form-input" value="${mode === 'edit' ? 'Wanjiku Kamau' : ''}"></div>
+      <div class="form-field"><label class="form-label">Phone Number</label><input class="form-input" type="tel" value="${mode === 'edit' ? '+254 712 345 678' : ''}"></div>
+      <div class="form-field full"><label class="form-label">Street Address</label><input class="form-input" value="${mode === 'edit' && idx === 0 ? '14 Westlands Road, Apt 3B' : ''}"></div>
+      <div class="form-field"><label class="form-label">City</label><input class="form-input" value="Nairobi"></div>
+      <div class="form-field"><label class="form-label">Landmark</label><input class="form-input" placeholder="Near..."></div>
+      <div class="form-field full"><label class="form-label">Address Label</label>
+        <select class="form-select"><option>🏠 Home</option><option>🏢 Office</option><option>🏫 Other</option></select>
+      </div>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px">
+      <button class="btn-save" onclick="showToast('📍 Address saved!');closeModal()">Save Address</button>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+    </div>`);
+    }
+
+    /* ═══════════════════════════════════════
+       TOAST
+    ═══════════════════════════════════════ */
+    let _toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+  </script>
+</body>
+
+</html>

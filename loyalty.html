@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>E-Sokoni Rewards — Earn While You Shop</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="CSS/loyalty.css">
+  <link rel="icon" type="image/png" href="images/E-SOKONI LOGO.png">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+
+<body>
+  <div id="scroll-bar"></div>
+
+  <!-- TICKER -->
+  <div class="ticker"><span>🏆 Join 28,000+ members earning rewards every day &nbsp;|&nbsp; 🌿 Organic bonus: <b>2×</b>
+      points this week only &nbsp;|&nbsp; 🎁 Refer a friend, both earn <b>KSh 200</b> &nbsp;|&nbsp; ⭐ Gold members:
+      <b>free express delivery</b> upgrade this weekend &nbsp;|&nbsp; 🚚 Free delivery on orders over <b>KSh 1,500</b>
+      &nbsp;&nbsp;&nbsp; 🏆 Join 28,000+ members earning rewards every day &nbsp;|&nbsp; 🌿 Organic bonus: <b>2×</b>
+      points this week only &nbsp;|&nbsp; 🎁 Refer a friend, both earn <b>KSh 200</b></span></div>
+
+  <!-- NAV -->
+  <nav class="topnav">
+    <div class="nav-logo" onclick="window.location='index.html'"><img src="images/E-SOKONI LOGO.png" alt="E-Sokoni">
+    </div>
+    <div class="nav-search"><input type="text" placeholder="Search groceries..."><button>🔍</button></div>
+    <div class="nav-links">
+      <a href="index.html#shop">Shop</a>
+      <a href="index.html#delivery">Delivery</a>
+      <a href="loyalty.html" class="active">Rewards</a>
+      <a href="account.html">My Account</a>
+    </div>
+    <div class="nav-right" id="navRight">
+      <a href="signup.html"><button class="btn-signin">Sign In</button></a>
+      <a href="cart.html"><button class="btn-cart">🛒 Cart <span class="cart-badge" id="cartBadge">0</span></button></a>
+    </div>
+  </nav>
+
+  <!-- MEMBER SNAPSHOT (shown when logged in) -->
+  <div class="member-snapshot" id="memberSnapshot">
+    <div class="ms-inner">
+      <div class="ms-avatar" id="msAvatar">WK</div>
+      <div class="ms-info">
+        <div class="ms-name" id="msName">Wanjiku Kamau</div>
+        <div class="ms-sub">Member since March 2023 · Gold tier</div>
+      </div>
+      <div class="ms-pts">
+        <div class="ms-pts-val" id="msPts">12,450</div>
+        <div class="ms-pts-label">Points Balance</div>
+      </div>
+      <div class="ms-tier">
+        <div class="ms-tier-badge" id="msTierBadge"
+          style="background:linear-gradient(135deg,#e4c465,#b59a3c);color:#1b4332">🥇 Gold</div>
+      </div>
+      <div class="ms-progress">
+        <div class="ms-prog-label">Progress to Platinum: 12,550 pts needed</div>
+        <div class="ms-prog-bar">
+          <div class="ms-prog-fill" style="width:50%" id="msProgFill"></div>
+        </div>
+      </div>
+      <button class="ms-cta" onclick="window.location='account.html'">View Dashboard →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+  <div class="hero" id="hero">
+    <!-- Stars canvas -->
+    <div class="hero-stars" id="heroStars"></div>
+    <!-- Orbs -->
+    <div class="hero-orb"
+      style="width:400px;height:400px;top:-100px;left:-100px;background:radial-gradient(circle,rgba(45,106,79,.25),transparent 70%);--fd:8s">
+    </div>
+    <div class="hero-orb"
+      style="width:300px;height:300px;bottom:-80px;right:-60px;background:radial-gradient(circle,rgba(228,196,101,.15),transparent 70%);--fd:6s">
+    </div>
+
+    <!-- Medals -->
+    <div class="hero-medals">
+      <div class="medal medal-bronze" title="Bronze Tier">🥉<span class="medal-label">Bronze</span></div>
+      <div class="medal medal-silver" style="animation-delay:.4s" title="Silver Tier">🥈<span
+          class="medal-label">Silver</span></div>
+      <div class="medal medal-gold" style="animation-delay:.2s;width:90px;height:90px;font-size:2.2rem"
+        title="Gold Tier — Your current tier">🥇<span class="medal-label">Gold</span></div>
+      <div class="medal medal-platinum" style="animation-delay:.6s" title="Platinum Tier">👑<span
+          class="medal-label">Platinum</span></div>
+    </div>
+
+    <div class="hero-eyebrow">⭐ E-Sokoni Rewards Programme</div>
+    <h1>Earn Points.<br><em>Shop Smarter.</em> Live Better.</h1>
+    <p class="hero-sub">Every shilling you spend at E-Sokoni earns you loyalty points. Redeem them for discounts, free
+      delivery, and exclusive perks — the more you shop, the better it gets.</p>
+
+    <div class="hero-ctas">
+      <button class="btn-hero-primary"
+        onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">🏆 Calculate My
+        Earnings</button>
+      <button class="btn-hero-ghost"
+        onclick="document.getElementById('tiers').scrollIntoView({behavior:'smooth'})">Explore Tiers ↓</button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hs-item">
+        <div class="hs-num" data-count="28000">0</div>
+        <div class="hs-label">Active Members</div>
+      </div>
+      <div class="hs-item">
+        <div class="hs-num" data-count="4600000" data-suffix="M" data-div="1000000">0</div>
+        <div class="hs-label">Points Issued</div>
+      </div>
+      <div class="hs-item">
+        <div class="hs-num" data-count="980000" data-prefix="KSh " data-div="1000" data-suffix="k">0</div>
+        <div class="hs-label">Rewards Redeemed</div>
+      </div>
+      <div class="hs-item">
+        <div class="hs-num" data-count="4">0</div>
+        <div class="hs-label">Membership Tiers</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════════ -->
+  <section id="how-it-works">
+    <div class="section-inner">
+      <div class="section-eyebrow">🌿 Simple & Transparent</div>
+      <h2 class="section-title">How <em>Rewards</em> Works</h2>
+      <p class="section-sub">Three easy steps to turn your groceries into genuine savings. No complicated rules, no
+        hidden fees.</p>
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-icon">🛍️</div>
+          <div class="step-title">Shop at E-Sokoni</div>
+          <div class="step-desc">Buy your weekly groceries — fresh produce, meat, dairy, pantry essentials — on the
+            website or app. Every qualifying purchase earns you points automatically.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-icon">⭐</div>
+          <div class="step-title">Earn Points Automatically</div>
+          <div class="step-desc">Points land in your account within minutes of delivery. The more you spend, the higher
+            your tier — and the higher your tier, the faster you earn. Organic items earn double!</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-icon">💎</div>
+          <div class="step-title">Redeem for Real Value</div>
+          <div class="step-desc">Use points at checkout for instant discounts, free delivery, or exclusive member
+            products. 100 points = KSh 1. Your wallet, your choice — redeem any time you want.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     TIERS
+══════════════════════════════════════════ -->
+  <section id="tiers">
+    <div class="section-inner">
+      <div class="section-eyebrow">🏅 Four Tiers, Unlimited Rewards</div>
+      <h2 class="section-title">Find Your <em>Tier</em></h2>
+      <p class="section-sub">Unlock better earn rates, exclusive perks, and priority service as you move up. Your tier
+        is calculated on your rolling 3-month spending.</p>
+
+      <div class="tiers-grid">
+        <!-- BRONZE -->
+        <div class="tier-card bronze">
+          <div class="tier-header">
+            <div class="tier-glow"></div>
+            <div class="tier-medal">🥉</div>
+            <div class="tier-name">Bronze</div>
+            <div class="tier-req">Start here · KSh 0+</div>
+            <div class="tier-rate">8</div>
+            <div class="tier-rate-label">pts per KSh 100 spent</div>
+          </div>
+          <div class="tier-body">
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>8 pts per KSh 100</div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>Welcome bonus: 500 pts</div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>Birthday bonus: 200 pts</div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>1.5× on organic items</div>
+            <div class="tier-benefit"><span class="tb-check no">✗</span><span style="color:var(--muted)">Free express
+                delivery</span></div>
+            <div class="tier-benefit"><span class="tb-check no">✗</span><span style="color:var(--muted)">Priority
+                support</span></div>
+            <div class="tier-benefit"><span class="tb-check no">✗</span><span style="color:var(--muted)">Exclusive
+                member sales</span></div>
+            <button class="tier-join-btn" onclick="window.location='signup.html'">Start Earning →</button>
+          </div>
+        </div>
+
+        <!-- SILVER -->
+        <div class="tier-card silver">
+          <div class="tier-header">
+            <div class="tier-glow"></div>
+            <div class="tier-medal">🥈</div>
+            <div class="tier-name">Silver</div>
+            <div class="tier-req">KSh 5,000+ in 3 months</div>
+            <div class="tier-rate">10</div>
+            <div class="tier-rate-label">pts per KSh 100 spent</div>
+          </div>
+          <div class="tier-body">
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>10 pts per KSh 100</div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>Welcome bonus: 500 pts</div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>Birthday bonus: 300 pts</div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>1.5× on organic items</div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>Early access to sales</div>
+            <div class="tier-benefit"><span class="tb-check no">✗</span><span style="color:var(--muted)">Free express
+                delivery</span></div>
+            <div class="tier-benefit"><span class="tb-check no">✗</span><span style="color:var(--muted)">Priority
+                support</span></div>
+            <button class="tier-join-btn" onclick="window.location='signup.html'">Reach Silver →</button>
+          </div>
+        </div>
+
+        <!-- GOLD (featured) -->
+        <div class="tier-card gold featured" id="goldTierCard">
+          <div class="tier-current-ring"></div>
+          <div
+            style="position:absolute;top:12px;right:12px;background:var(--gold);color:var(--gd);font-size:.62rem;font-weight:800;padding:3px 9px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase;z-index:2">
+            Most Popular</div>
+          <div class="tier-header">
+            <div class="tier-glow"></div>
+            <div class="tier-medal">🥇</div>
+            <div class="tier-name">Gold</div>
+            <div class="tier-req">KSh 15,000+ in 3 months</div>
+            <div class="tier-rate">12</div>
+            <div class="tier-rate-label">pts per KSh 100 spent</div>
+          </div>
+          <div class="tier-body">
+            <div class="tier-benefit"><span class="tb-check yes">✅</span><strong>12 pts per KSh 100</strong></div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>Welcome bonus: 1,000 pts</div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>Birthday bonus: 500 pts</div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span><strong>2× on organic items</strong></div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>Early access to sales</div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>Free express delivery (quarterly)</div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>Priority customer support</div>
+            <button class="tier-join-btn" onclick="window.location='signup.html'">Reach Gold →</button>
+          </div>
+        </div>
+
+        <!-- PLATINUM -->
+        <div class="tier-card platinum">
+          <div class="tier-header">
+            <div class="tier-glow"></div>
+            <div class="tier-medal">👑</div>
+            <div class="tier-name">Platinum</div>
+            <div class="tier-req">KSh 40,000+ in 3 months</div>
+            <div class="tier-rate">18</div>
+            <div class="tier-rate-label">pts per KSh 100 spent</div>
+          </div>
+          <div class="tier-body">
+            <div class="tier-benefit"><span class="tb-check yes">✅</span><strong>18 pts per KSh 100</strong></div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>Welcome bonus: 2,000 pts</div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>Birthday bonus: 1,000 pts</div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span><strong>3× on organic items</strong></div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>Exclusive Platinum sales</div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>Free express delivery (monthly)</div>
+            <div class="tier-benefit"><span class="tb-check yes">✅</span>Dedicated account manager</div>
+            <button class="tier-join-btn" onclick="window.location='signup.html'">Reach Platinum →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     WAYS TO EARN
+══════════════════════════════════════════ -->
+  <section id="earn">
+    <div class="section-inner">
+      <div class="section-eyebrow">💰 Multiple Ways to Earn</div>
+      <h2 class="section-title">Earn Points <em>Everywhere</em></h2>
+      <p class="section-sub">Buying groceries is just the start. Complete missions, refer friends, leave reviews — every
+        action rewards you.</p>
+      <div class="earn-grid">
+        <div class="earn-card green">
+          <div class="earn-hdr">
+            <div class="earn-icon green">🛒</div>
+            <div>
+              <div class="earn-title">Every Purchase</div>
+              <div class="earn-sub">The core earn method</div>
+            </div>
+          </div>
+          <div class="earn-desc">Earn points on every qualifying purchase, applied within minutes of delivery
+            confirmation. Higher tiers earn faster — up to 18 pts per KSh 100 at Platinum level.</div>
+          <div class="earn-pts-badge">🏆 8–18 pts / KSh 100</div>
+          <div class="earn-limit">Based on your membership tier · Excludes delivery fees</div>
+        </div>
+        <div class="earn-card gold">
+          <div class="earn-hdr">
+            <div class="earn-icon gold">🌿</div>
+            <div>
+              <div class="earn-title">Organic Bonus</div>
+              <div class="earn-sub">Double (or triple!) points</div>
+            </div>
+          </div>
+          <div class="earn-desc">Shop certified organic products and earn 1.5× to 3× points depending on your tier. Over
+            200 organic products qualify, tagged with the 🌿 badge in the store.</div>
+          <div class="earn-pts-badge">🌿 1.5× – 3× bonus</div>
+          <div class="earn-limit">Gold: 2× · Platinum: 3× · Valid on all 🌿 tagged items</div>
+        </div>
+        <div class="earn-card blue">
+          <div class="earn-hdr">
+            <div class="earn-icon blue">🎁</div>
+            <div>
+              <div class="earn-title">Refer a Friend</div>
+              <div class="earn-sub">Share the love, share the points</div>
+            </div>
+          </div>
+          <div class="earn-desc">Share your unique referral link. When a friend signs up and completes their first
+            order, you both receive KSh 200 in store credit — instantly, no minimum spend.</div>
+          <div class="earn-pts-badge">🎁 200 pts per referral</div>
+          <div class="earn-limit">No cap on referrals · Friend must complete first order</div>
+        </div>
+        <div class="earn-card purple">
+          <div class="earn-hdr">
+            <div class="earn-icon purple">⭐</div>
+            <div>
+              <div class="earn-title">Write a Review</div>
+              <div class="earn-sub">Share your experience</div>
+            </div>
+          </div>
+          <div class="earn-desc">Leave a verified product review after delivery and earn bonus points. Include a photo
+            and earn even more. Reviews help other shoppers make better choices.</div>
+          <div class="earn-pts-badge">⭐ 50 pts (100 with photo)</div>
+          <div class="earn-limit">Max 5 reviews per month · Must be verified purchaser</div>
+        </div>
+        <div class="earn-card orange">
+          <div class="earn-hdr">
+            <div class="earn-icon orange">🎯</div>
+            <div>
+              <div class="earn-title">Weekly Missions</div>
+              <div class="earn-sub">Bonus point challenges</div>
+            </div>
+          </div>
+          <div class="earn-desc">Complete weekly and monthly missions for big bonus point drops. Missions change every
+            Monday and are personalised to your shopping habits. See the Missions section below.</div>
+          <div class="earn-pts-badge">🎯 50 – 2,000 pts</div>
+          <div class="earn-limit">New missions every Monday · Limited time only</div>
+        </div>
+        <div class="earn-card teal">
+          <div class="earn-hdr">
+            <div class="earn-icon teal">🎂</div>
+            <div>
+              <div class="earn-title">Birthday Bonus</div>
+              <div class="earn-sub">Celebrate your way</div>
+            </div>
+          </div>
+          <div class="earn-desc">Receive a generous bonus point drop on your birthday and a special surprise coupon.
+            Gold and Platinum members also get a free delivery on their birthday week.</div>
+          <div class="earn-pts-badge">🎂 200 – 1,000 pts</div>
+          <div class="earn-limit">Add your birthday in Profile · Credited on your birthday</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     REDEEM
+══════════════════════════════════════════ -->
+  <section id="redeem">
+    <div class="section-inner">
+      <div class="section-eyebrow" style="color:var(--gold)">💎 Real Value, Real Fast</div>
+      <h2 class="section-title" style="color:#fff">Spend Your Points on <em>Anything</em></h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.7);max-width:560px">100 points = KSh 1. Redeem at checkout
+        or any time in your account. No expiry hassle — points are valid for 24 months.</p>
+      <div class="redeem-grid">
+        <div class="redeem-card">
+          <div class="redeem-icon">🏷️</div>
+          <div class="redeem-title">Order Discounts</div>
+          <div class="redeem-desc">Apply points directly at checkout for instant money off your grocery total. Max 20%
+            of order value per order.</div>
+          <div class="redeem-min">From 500 pts · = KSh 5</div>
+        </div>
+        <div class="redeem-card">
+          <div class="redeem-icon">🚚</div>
+          <div class="redeem-title">Free Delivery</div>
+          <div class="redeem-desc">Redeem points to cover your delivery fee entirely — including express delivery slots.
+          </div>
+          <div class="redeem-min">2,000 pts · = KSh 200</div>
+        </div>
+        <div class="redeem-card">
+          <div class="redeem-icon">🧺</div>
+          <div class="redeem-title">Member Products</div>
+          <div class="redeem-desc">Unlock exclusive products only available to rewards members — seasonal hampers,
+            farm-direct bundles, and gift boxes.</div>
+          <div class="redeem-min">From 5,000 pts</div>
+        </div>
+        <div class="redeem-card">
+          <div class="redeem-icon">⚡</div>
+          <div class="redeem-title">Express Upgrade</div>
+          <div class="redeem-desc">Upgrade your delivery slot to same-day express using points, even if your order is
+            below the express eligibility threshold.</div>
+          <div class="redeem-min">1,500 pts · = KSh 150</div>
+        </div>
+        <div class="redeem-card">
+          <div class="redeem-icon">🎁</div>
+          <div class="redeem-title">Gift Points</div>
+          <div class="redeem-desc">Transfer points to a friend or family member's E-Sokoni account as a gift. Perfect
+            for birthdays or holidays.</div>
+          <div class="redeem-min">Min 1,000 pts transfer</div>
+        </div>
+        <div class="redeem-card">
+          <div class="redeem-icon">🏦</div>
+          <div class="redeem-title">M-Pesa Cash Out</div>
+          <div class="redeem-desc">Platinum members only — convert loyalty points directly to M-Pesa mobile money at a
+            1:0.8 rate.</div>
+          <div class="redeem-min">Platinum only · 10,000 pts min</div>
+        </div>
+        <div class="redeem-card">
+          <div class="redeem-icon">🌿</div>
+          <div class="redeem-title">Donate to Farmers</div>
+          <div class="redeem-desc">Donate your points to the E-Sokoni Farmer Support Fund — we match every donated point
+            with KSh 0.50 directly to smallholder farmers.</div>
+          <div class="redeem-min">Any amount · 100% matched</div>
+        </div>
+        <div class="redeem-card">
+          <div class="redeem-icon">📦</div>
+          <div class="redeem-title">Subscription Box</div>
+          <div class="redeem-desc">Use points toward a monthly subscription box — hand-curated seasonal produce
+            delivered every week at a members-only price.</div>
+          <div class="redeem-min">From 8,000 pts/month</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     MISSIONS
+══════════════════════════════════════════ -->
+  <section id="missions">
+    <div class="section-inner">
+      <div class="section-eyebrow">🎯 Limited Time Challenges</div>
+      <h2 class="section-title">Active <em>Missions</em></h2>
+      <p class="section-sub">Complete missions this week for big point bonuses. Missions reset every Monday at 6 AM EAT.
+        Log in to track your personal progress.</p>
+      <div class="missions-grid">
+        <div class="mission-card">
+          <div class="mission-banner active"></div>
+          <div class="mission-body">
+            <div class="mission-cat">🌿 Organic Week</div>
+            <div class="mission-title">The Green Shopper</div>
+            <div class="mission-desc">Buy 5 different certified organic products in a single order and earn a massive
+              bonus. This mission runs until Sunday midnight.</div>
+            <div class="mission-progress-wrap">
+              <div class="mp-labels"><span>Progress: 3 / 5 items</span><span>60%</span></div>
+              <div class="mp-bar">
+                <div class="mp-fill green" style="width:60%"></div>
+              </div>
+            </div>
+            <div class="mission-footer">
+              <div class="mission-reward">🏆 +500 pts</div>
+              <div class="mission-expiry">Ends Sun 25 May</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <div class="mission-banner active"></div>
+          <div class="mission-body">
+            <div class="mission-cat">👨‍👩‍👧 Family Haul</div>
+            <div class="mission-title">The Big Weekly Shop</div>
+            <div class="mission-desc">Place a single order worth KSh 5,000 or more this week and receive double points
+              on the entire basket.</div>
+            <div class="mission-progress-wrap">
+              <div class="mp-labels"><span>KSh 2,800 / 5,000 spent</span><span>56%</span></div>
+              <div class="mp-bar">
+                <div class="mp-fill gold" style="width:56%"></div>
+              </div>
+            </div>
+            <div class="mission-footer">
+              <div class="mission-reward">🏆 2× Points</div>
+              <div class="mission-expiry">Ends Fri 23 May</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <div class="mission-banner active"></div>
+          <div class="mission-body">
+            <div class="mission-cat">🥩 Protein Power</div>
+            <div class="mission-title">Meat & Fish Explorer</div>
+            <div class="mission-desc">Order from 3 different meat or fish categories (chicken, beef, fish, pork, or
+              lamb) across any orders this week.</div>
+            <div class="mission-progress-wrap">
+              <div class="mp-labels"><span>1 / 3 categories</span><span>33%</span></div>
+              <div class="mp-bar">
+                <div class="mp-fill blue" style="width:33%"></div>
+              </div>
+            </div>
+            <div class="mission-footer">
+              <div class="mission-reward">🏆 +300 pts</div>
+              <div class="mission-expiry">Ends Sun 25 May</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <div class="mission-banner active"></div>
+          <div class="mission-body">
+            <div class="mission-cat">🎁 Social</div>
+            <div class="mission-title">Refer 2 Friends This Month</div>
+            <div class="mission-desc">Invite 2 new friends who haven't used E-Sokoni before. Both must complete their
+              first order for the mission to count.</div>
+            <div class="mission-progress-wrap">
+              <div class="mp-labels"><span>0 / 2 referrals completed</span><span>0%</span></div>
+              <div class="mp-bar">
+                <div class="mp-fill purple" style="width:0%"></div>
+              </div>
+            </div>
+            <div class="mission-footer">
+              <div class="mission-reward">🏆 +800 pts</div>
+              <div class="mission-expiry">Ends 31 May</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mission-card completed">
+          <div class="mission-banner completed"></div>
+          <span class="mission-done-badge">✅ Completed</span>
+          <div class="mission-body">
+            <div class="mission-cat">⭐ Reviews</div>
+            <div class="mission-title">Star Reviewer</div>
+            <div class="mission-desc">Left 3 product reviews with photos this month. Excellent work — your reviews
+              helped other shoppers!</div>
+            <div class="mission-progress-wrap">
+              <div class="mp-labels"><span>3 / 3 reviews</span><span>100%</span></div>
+              <div class="mp-bar">
+                <div class="mp-fill green" style="width:100%"></div>
+              </div>
+            </div>
+            <div class="mission-footer">
+              <div class="mission-reward">🏆 +300 pts earned!</div>
+              <div class="mission-expiry">Completed 18 May</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mission-card completed">
+          <div class="mission-banner completed"></div>
+          <span class="mission-done-badge">✅ Completed</span>
+          <div class="mission-body">
+            <div class="mission-cat">🚚 Delivery</div>
+            <div class="mission-title">Early Bird Shopper</div>
+            <div class="mission-desc">Placed 2 orders before 9 AM in the same week for the early-bird bonus. You now
+              unlock priority early-bird slots.</div>
+            <div class="mission-progress-wrap">
+              <div class="mp-labels"><span>2 / 2 early orders</span><span>100%</span></div>
+              <div class="mp-bar">
+                <div class="mp-fill gold" style="width:100%"></div>
+              </div>
+            </div>
+            <div class="mission-footer">
+              <div class="mission-reward">🏆 +200 pts earned!</div>
+              <div class="mission-expiry">Completed 15 May</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     CALCULATOR
+══════════════════════════════════════════ -->
+  <section id="calculator">
+    <div class="section-inner">
+      <div class="section-eyebrow" style="color:var(--gold)">🧮 See Your Potential</div>
+      <h2 class="section-title" style="color:#fff">Points <em>Calculator</em></h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.7)">Slide to set your monthly spend. Pick your tier. See
+        exactly how many points you'd earn and what they're worth.</p>
+
+      <div class="calc-grid">
+        <!-- Controls -->
+        <div>
+          <div class="calc-panel">
+            <div class="calc-label">Monthly Grocery Spend</div>
+            <div class="calc-amount" id="calcAmount">KSh 5,000</div>
+            <input class="calc-slider" type="range" id="spendSlider" min="500" max="100000" step="500" value="5000"
+              oninput="updateCalc()">
+            <div
+              style="display:flex;justify-content:space-between;font-size:.72rem;color:rgba(255,255,255,.45);margin-bottom:18px">
+              <span>KSh 500</span><span>KSh 100,000</span>
+            </div>
+
+            <div class="calc-label">Your Membership Tier</div>
+            <div class="calc-tier-row">
+              <button class="calc-tier-btn" onclick="setCalcTier('bronze',8,this)">🥉 Bronze</button>
+              <button class="calc-tier-btn" onclick="setCalcTier('silver',10,this)">🥈 Silver</button>
+              <button class="calc-tier-btn active" onclick="setCalcTier('gold',12,this)">🥇 Gold</button>
+              <button class="calc-tier-btn" onclick="setCalcTier('platinum',18,this)">👑 Platinum</button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+              <input type="checkbox" id="organicToggle"
+                style="width:16px;height:16px;accent-color:var(--gl);cursor:pointer" onchange="updateCalc()">
+              <label for="organicToggle" style="font-size:.82rem;color:rgba(255,255,255,.75);cursor:pointer">Include 30%
+                organic items (bonus multiplier)</label>
+            </div>
+          </div>
+
+          <div class="calc-chart-wrap" style="margin-top:18px">
+            <canvas id="calcChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="calc-result" id="calcResult">
+          <div class="cr-row highlight">
+            <span class="cr-label">📊 Monthly Points Earned</span>
+            <span class="cr-val" id="crMonthly">6,000 pts</span>
+          </div>
+          <div class="cr-row">
+            <span class="cr-label">💰 Cash Value of Points</span>
+            <span class="cr-val" id="crValue">KSh 60.00</span>
+          </div>
+          <div class="cr-row">
+            <span class="cr-label">📅 Annual Points (est.)</span>
+            <span class="cr-val" id="crAnnual">72,000 pts</span>
+          </div>
+          <div class="cr-row">
+            <span class="cr-label">💎 Annual Value (est.)</span>
+            <span class="cr-val" id="crAnnualVal">KSh 720</span>
+          </div>
+          <div class="cr-row">
+            <span class="cr-label">🌿 Organic Bonus Points</span>
+            <span class="cr-val" id="crOrganic">+0 pts</span>
+          </div>
+          <div class="cr-row highlight" style="margin-top:4px">
+            <span class="cr-label" style="font-size:.88rem;font-weight:700;color:rgba(255,255,255,.9)">🏆 Annual Total
+              (with organic)</span>
+            <span class="cr-val" id="crTotal">72,000 pts</span>
+          </div>
+          <div
+            style="background:rgba(82,183,136,.1);border:1px solid rgba(82,183,136,.25);border-radius:10px;padding:14px 16px;margin-top:4px">
+            <div style="font-size:.78rem;color:rgba(255,255,255,.7);margin-bottom:8px">Based on your spend, you'd reach:
+            </div>
+            <div style="font-size:.88rem;font-weight:700;color:var(--gold)" id="crTierReach">🥇 Gold tier in about 3
+              months</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.55);margin-top:4px" id="crTierNote">Keep it up and
+              unlock free quarterly express delivery</div>
+          </div>
+          <button class="btn-hero-primary" style="margin-top:6px;width:100%;padding:13px"
+            onclick="window.location='signup.html'">🏆 Start Earning Free Points →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     LEADERBOARD
+══════════════════════════════════════════ -->
+  <section id="leaderboard">
+    <div class="section-inner">
+      <div class="section-eyebrow">🏆 Community Rankings</div>
+      <h2 class="section-title">Top Earners This <em>Month</em></h2>
+      <p class="section-sub">The most active members this month — earn more points to climb the ranks and win monthly
+        prizes.</p>
+      <div class="lb-grid">
+        <!-- Podium -->
+        <div>
+          <div class="lb-podium">
+            <div class="podium-slot podium-2">
+              <div class="podium-avatar" style="background:linear-gradient(135deg,#9ca3af,#6b7280)">AM</div>
+              <div class="podium-name">Amina M.</div>
+              <div class="podium-pts">24,800 pts</div>
+              <div class="podium-block">
+                <div class="podium-pos">2</div>
+              </div>
+            </div>
+            <div class="podium-slot podium-1">
+              <div style="font-size:1.5rem;margin-bottom:4px">👑</div>
+              <div class="podium-avatar"
+                style="width:60px;height:60px;font-size:1.1rem;background:linear-gradient(135deg,#e4c465,#b59a3c)">JM
+              </div>
+              <div class="podium-name" style="font-weight:800">James M.</div>
+              <div class="podium-pts" style="color:var(--goldd);font-weight:700">31,200 pts</div>
+              <div class="podium-block">
+                <div class="podium-pos">1</div>
+              </div>
+            </div>
+            <div class="podium-slot podium-3">
+              <div class="podium-avatar" style="background:linear-gradient(135deg,#cd7f32,#a05c1e)">GN</div>
+              <div class="podium-name">Grace N.</div>
+              <div class="podium-pts">19,500 pts</div>
+              <div class="podium-block">
+                <div class="podium-pos">3</div>
+              </div>
+            </div>
+          </div>
+          <div
+            style="background:var(--gxp);border:1px solid var(--gp);border-radius:var(--r);padding:16px;text-align:center">
+            <div style="font-size:.78rem;font-weight:700;color:var(--gd);margin-bottom:4px">🎁 Monthly Prize Pool</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--gd)">KSh
+              10,000</div>
+            <div style="font-size:.74rem;color:var(--muted);margin-top:3px">Split between top 3 earners each month</div>
+          </div>
+        </div>
+        <!-- Full leaderboard -->
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <div style="font-size:.88rem;font-weight:700;color:var(--text)">Full Rankings — May 2025</div>
+            <select
+              style="border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:.78rem;outline:none;background:var(--card)">
+              <option>This Month</option>
+              <option>All Time</option>
+              <option>This Week</option>
+            </select>
+          </div>
+          <div id="lbList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     PARTNER PERKS
+══════════════════════════════════════════ -->
+  <section id="perks">
+    <div class="section-inner">
+      <div class="section-eyebrow">🤝 Exclusive Member Benefits</div>
+      <h2 class="section-title">Partner <em>Perks</em></h2>
+      <p class="section-sub">E-Sokoni members unlock exclusive discounts with our partner network — from health to
+        finance to lifestyle.</p>
+      <div class="perks-grid">
+        <div class="perk-card g1">
+          <div class="perk-logo">🏥</div>
+          <div class="perk-partner">Jubilee Health</div>
+          <div class="perk-title">15% Off Medical Cover</div>
+          <div class="perk-desc">Gold & Platinum members get an exclusive 15% discount on Jubilee Health basic medical
+            cover plans.</div>
+          <div class="perk-min">Gold tier+ required</div>
+        </div>
+        <div class="perk-card g2">
+          <div class="perk-logo">🏋️</div>
+          <div class="perk-partner">Nairobi Fitness Club</div>
+          <div class="perk-title">Free Month Gym Access</div>
+          <div class="perk-desc">Redeem 5,000 points for a free month's gym membership at any Nairobi Fitness Club
+            location across the city.</div>
+          <div class="perk-min">5,000 pts to redeem</div>
+        </div>
+        <div class="perk-card g3">
+          <div class="perk-logo">📚</div>
+          <div class="perk-partner">Storymoja Books</div>
+          <div class="perk-title">20% Off All Books</div>
+          <div class="perk-desc">E-Sokoni Rewards members get 20% off any purchase at Storymoja online bookstore using
+            your member discount code.</div>
+          <div class="perk-min">All tiers · Use code at checkout</div>
+        </div>
+        <div class="perk-card g4">
+          <div class="perk-logo">🌍</div>
+          <div class="perk-partner">Eco Safari Kenya</div>
+          <div class="perk-title">KSh 2,000 Safari Voucher</div>
+          <div class="perk-desc">Platinum members receive a KSh 2,000 voucher toward any Eco Safari Kenya weekend
+            experience or lodge booking.</div>
+          <div class="perk-min">Platinum only · Annual benefit</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     POINTS HISTORY (member only)
+══════════════════════════════════════════ -->
+  <section id="history">
+    <div class="history-inner">
+      <div class="section-eyebrow">📜 Your Activity</div>
+      <h2 class="section-title">Points <em>History</em></h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start">
+        <div>
+          <div class="hist-chart-wrap"><canvas id="histChart"></canvas></div>
+        </div>
+        <div>
+          <div class="hist-list" id="histList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════ -->
+  <section id="faq">
+    <div class="section-inner">
+      <div class="section-eyebrow">❓ Common Questions</div>
+      <h2 class="section-title">Frequently <em>Asked</em></h2>
+      <p class="section-sub">Everything you need to know about the E-Sokoni Rewards Programme.</p>
+      <div class="faq-grid" id="faqGrid"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     CTA
+══════════════════════════════════════════ -->
+  <section id="cta">
+    <div class="cta-inner" id="ctaInner">
+      <div class="cta-badge">🌿 Free to Join · No Hidden Fees</div>
+      <h2>Start Earning <em>Today</em></h2>
+      <p>Join 28,000+ Kenyans who earn rewards on every shop. Sign up in 60 seconds and get 500 bonus points instantly.
+      </p>
+      <div class="cta-btns">
+        <button class="btn-hero-primary" style="font-size:1rem;padding:15px 32px"
+          onclick="window.location='signup.html'">🏆 Join Rewards — It's Free</button>
+        <button class="btn-hero-ghost" onclick="window.location='index.html#shop'">🛍️ Shop Without Joining</button>
+      </div>
+      <div style="margin-top:20px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap">
+        <span style="font-size:.78rem;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:5px">✅ No credit
+          card required</span>
+        <span style="font-size:.78rem;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:5px">✅ 500 bonus
+          points on sign-up</span>
+        <span style="font-size:.78rem;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:5px">✅ Cancel any
+          time</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">E-<span>Sokoni</span></div>
+        <p>Nairobi's freshest online grocery. Supporting local farmers &amp; delivering quality to your door since 2019.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Rewards</h4>
+        <ul>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#tiers">Tiers</a></li>
+          <li><a href="#earn">Ways to Earn</a></li>
+          <li><a href="#missions">Missions</a></li>
+          <li><a href="#calculator">Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="account.html">My Dashboard</a></li>
+          <li><a href="account.html">My Points</a></li>
+          <li><a href="account.html">Referrals</a></li>
+          <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="policy.html">Returns &amp; Refunds</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="index.html#shop">All Products</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+          <li><a href="index.html#delivery">Delivery Info</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 E-Sokoni Limited. Rewards Programme Terms apply.</span>
+      <div style="display:flex;gap:14px"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a
+          href="policy.html">Returns</a></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script>
+    /* ═══════════════════════════════════════
+       DATA
+    ═══════════════════════════════════════ */
+    const LEADERBOARD = [
+      { rank: 1, ini: 'JM', name: 'James Mwangi', tier: 'Platinum', pts: 31200, color: '#e4c465' },
+      { rank: 2, ini: 'AM', name: 'Amina Mohamed', tier: 'Platinum', pts: 24800, color: '#9ca3af' },
+      { rank: 3, ini: 'GN', name: 'Grace Njoroge', tier: 'Gold', pts: 19500, color: '#cd7f32' },
+      { rank: 4, ini: 'PK', name: 'Peter Kimani', tier: 'Gold', pts: 17200, color: '#52b788' },
+      { rank: 5, ini: 'FK', name: 'Fatuma Kamau', tier: 'Gold', pts: 15900, color: '#52b788' },
+      { rank: 6, ini: 'DM', name: 'David Muthoni', tier: 'Silver', pts: 14300, color: '#6b7280' },
+      { rank: 7, ini: 'WK', name: 'Wanjiku Kamau', tier: 'Gold', pts: 12450, color: '#e4c465', isYou: true },
+      { rank: 8, ini: 'RA', name: 'Ruth Achieng', tier: 'Silver', pts: 11800, color: '#6b7280' },
+      { rank: 9, ini: 'SM', name: 'Samuel Mutua', tier: 'Silver', pts: 10200, color: '#6b7280' },
+      { rank: 10, ini: 'BN', name: 'Beatrice Ndung\'u', tier: 'Bronze', pts: 8900, color: '#cd7f32' },
+    ];
+
+    const TIER_COLORS = {
+      Bronze: '#cd7f32', Silver: '#9ca3af', Gold: '#e4c465', Platinum: '#7c3aed'
+    };
+
+    const HIST_DATA = [
+      { type: 'earn', desc: 'Order #ESK-92041 — 7 items', date: '19 May 2025', pts: +418 },
+      { type: 'bonus', desc: 'Weekly Organic Mission bonus', date: '17 May 2025', pts: +300 },
+      { type: 'earn', desc: 'Order #ESK-91876 — 4 items', date: '14 May 2025', pts: +263 },
+      { type: 'redeem', desc: 'Redeemed at checkout', date: '10 May 2025', pts: -500 },
+      { type: 'earn', desc: 'Order #ESK-91100 — 6 items', date: '6 May 2025', pts: +312 },
+      { type: 'bonus', desc: 'Referral Bonus — James M.', date: '2 May 2025', pts: +200 },
+      { type: 'earn', desc: 'Order #ESK-90450 — 5 items', date: '28 Apr 2025', pts: +380 },
+      { type: 'earn', desc: 'Order #ESK-89900 — 9 items', date: '21 Apr 2025', pts: +541 },
+    ];
+
+    const FAQS = [
+      { q: 'How do I join the Rewards programme?', a: 'Sign up for a free E-Sokoni account at esokoni.co.ke or on the app. You\'re automatically enrolled — no separate registration required. You\'ll receive 500 welcome points instantly on your first sign-up.' },
+      { q: 'When are points credited to my account?', a: 'Points are credited within 5 minutes of your order delivery being confirmed. If points haven\'t appeared after 24 hours, contact our support team with your order number.' },
+      { q: 'How long do my points last before expiring?', a: 'Points are valid for 24 months from the date they were earned. The clock resets with any earning activity. You\'ll receive a 30-day expiry reminder by SMS and email.' },
+      { q: 'Can I use points to pay for an entire order?', a: 'You can use points to cover up to 20% of any order value. There is no minimum order size to redeem, but the minimum redemption is 500 points (= KSh 5). Multiple redemptions can\'t be combined in a single order.' },
+      { q: 'How is my tier calculated?', a: 'Your tier is based on your total qualifying spend over the previous 3 rolling months. If your spend drops below the threshold for your current tier, you\'ll be downgraded at the next quarterly review — with 14 days\' notice.' },
+      { q: 'Do I earn points on delivery fees or VAT?', a: 'No. Points are earned only on the subtotal value of qualifying products. Delivery fees, VAT components, and any amounts already paid using points are excluded from points calculations.' },
+      { q: 'Can I transfer points to another account?', a: 'Yes! Gold and Platinum members can transfer points to any E-Sokoni account as a gift. The minimum transfer is 1,000 points and there is a limit of 2 transfers per month. Points transferred cannot be reversed.' },
+      { q: 'What happens to my points if I return an order?', a: 'Points earned on returned items are automatically reversed from your balance within 48 hours of the refund being processed. If you reorder the same item, new points will be earned on the new purchase.' },
+      { q: 'How does the Organic Bonus work?', a: 'Products tagged with the 🌿 badge are certified organic and earn a bonus multiplier: Bronze members earn 1.5×, Silver 1.5×, Gold 2×, and Platinum 3× on these items. The multiplier applies to the organic item subtotal only.' },
+      { q: 'Are there items that don\'t earn points?', a: 'The following don\'t earn points: delivery fees, gift cards, items purchased using redeemed points, alcohol above KSh 2,000, and any items explicitly marked "points excluded" in the product listing.' },
+    ];
+
+    const MONTHLY_PTS = [3200, 4100, 3800, 5200, 4700, 6100, 5400, 4200, 7100, 6800, 5900, 7400];
+
+    /* ═══════════════════════════════════════
+       CALCULATOR STATE
+    ═══════════════════════════════════════ */
+    let calcTierRate = 12;
+    let calcTierName = 'gold';
+    let calcChart;
+
+    /* ═══════════════════════════════════════
+       INIT
+    ═══════════════════════════════════════ */
+    document.addEventListener('DOMContentLoaded', () => {
+      initScroll();
+      initStars();
+      updateCartBadge();
+      initNavUser();
+      animateCounters();
+      renderLeaderboard();
+      renderFAQs();
+      renderHistList();
+      initCalcChart();
+      initHistChart();
+      updateCalc();
+      animateMissionBars();
+      animateTierFill();
+      lazyReveal();
+    });
+
+    /* ═══════════════════════════════════════
+       SCROLL PROGRESS
+    ═══════════════════════════════════════ */
+    function initScroll() {
+      window.addEventListener('scroll', () => {
+        const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+        document.getElementById('scroll-bar').style.width = Math.min(pct, 100) + '%';
+      }, { passive: true });
+    }
+
+    /* ═══════════════════════════════════════
+       STAR FIELD
+    ═══════════════════════════════════════ */
+    function initStars() {
+      const el = document.getElementById('heroStars');
+      if (!el) return;
+      const count = 120;
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        const x = Math.random() * 100;
+        const y = Math.random() * 100;
+        const size = Math.random() * 2.5 + 0.5;
+        const delay = (Math.random() * 4).toFixed(2);
+        const dur = (Math.random() * 3 + 2).toFixed(1);
+        html += `<div class="star" style="left:${x}%;top:${y}%;width:${size}px;height:${size}px;--d:${dur}s;--delay:-${delay}s"></div>`;
+      }
+      el.innerHTML = html;
+    }
+
+    /* ═══════════════════════════════════════
+       CART BADGE
+    ═══════════════════════════════════════ */
+    function updateCartBadge() {
+      const items = JSON.parse(localStorage.getItem('cartItems')) || [];
+      const qty = items.reduce((s, i) => s + (i.qty || 0), 0);
+      document.getElementById('cartBadge').textContent = qty;
+    }
+
+    /* ═══════════════════════════════════════
+       NAV USER
+    ═══════════════════════════════════════ */
+    function initNavUser() {
+      const u = JSON.parse(localStorage.getItem('currentUser'));
+      const nav = document.getElementById('navRight');
+      const snap = document.getElementById('memberSnapshot');
+      const badgeVal = document.getElementById('cartBadge').textContent;
+      if (u) {
+        const ini = (u.fname[0] + u.lname[0]).toUpperCase();
+        nav.innerHTML = `
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2d6a4f,#52b788);display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid #d8f3dc;" onclick="window.location='account.html'" title="${u.fname} ${u.lname}">
+        <span style="color:#fff;font-size:.78rem;font-weight:800">${ini}</span>
+      </div>
+      <a href="cart.html"><button class="btn-cart">🛒 Cart <span class="cart-badge">${badgeVal}</span></button></a>`;
+        // Show member snapshot
+        if (snap) {
+          snap.style.display = 'block';
+          document.getElementById('msAvatar').textContent = ini;
+          document.getElementById('msName').textContent = u.fname + ' ' + u.lname;
+          const pts = u.points || 12450;
+          document.getElementById('msPts').textContent = pts.toLocaleString();
+          // Show points history section
+          const histSec = document.getElementById('history');
+          if (histSec) histSec.style.display = 'block';
+        }
+      }
+    }
+
+    /* ═══════════════════════════════════════
+       ANIMATED COUNTERS
+    ═══════════════════════════════════════ */
+    function animateCounters() {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          if (el.dataset.done) return;
+          el.dataset.done = '1';
+          const target = parseInt(el.dataset.count);
+          const div = parseFloat(el.dataset.div || 1);
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          const dur = 1600, step = 16;
+          const inc = target / (dur / step);
+          let cur = 0;
+          const t = setInterval(() => {
+            cur = Math.min(cur + inc, target);
+            const val = cur / div;
+            el.textContent = prefix + (div > 1 ? val.toFixed(1) : Math.floor(cur).toLocaleString()) + suffix;
+            if (cur >= target) clearInterval(t);
+          }, step);
+        });
+      }, { threshold: 0.3 });
+      document.querySelectorAll('[data-count]').forEach(el => obs.observe(el));
+    }
+
+    /* ═══════════════════════════════════════
+       ANIMATE MISSION PROGRESS BARS
+    ═══════════════════════════════════════ */
+    function animateMissionBars() {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          e.target.querySelectorAll('.mp-fill').forEach(bar => {
+            const w = bar.style.width;
+            bar.style.width = '0';
+            setTimeout(() => { bar.style.width = w; }, 100);
+          });
+        });
+      }, { threshold: 0.3 });
+      document.querySelectorAll('.mission-card').forEach(c => obs.observe(c));
+    }
+
+    /* ═══════════════════════════════════════
+       ANIMATE TIER PROGRESS FILL
+    ═══════════════════════════════════════ */
+    function animateTierFill() {
+      const fill = document.getElementById('msProgFill');
+      if (!fill) return;
+      fill.style.width = '0';
+      setTimeout(() => { fill.style.width = '50%'; }, 500);
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION REVEAL ON SCROLL
+    ═══════════════════════════════════════ */
+    function lazyReveal() {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.style.opacity = '1';
+            e.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.step-card,.earn-card,.redeem-card,.mission-card,.perk-card,.faq-item,.tier-card,.lb-row').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity .5s ease, transform .5s ease';
+        obs.observe(el);
+      });
+    }
+
+    /* ═══════════════════════════════════════
+       LEADERBOARD
+    ═══════════════════════════════════════ */
+    function renderLeaderboard() {
+      const el = document.getElementById('lbList');
+      if (!el) return;
+      const max = LEADERBOARD[0].pts;
+      el.innerHTML = LEADERBOARD.map(m => {
+        const pct = (m.pts / max * 100).toFixed(0);
+        const tierColors = { Platinum: '#7c3aed', Gold: '#b59a3c', Silver: '#6b7280', Bronze: '#cd7f32' };
+        const tierBg = { Platinum: '#f5f3ff', Gold: '#fdf6dc', Silver: '#f1f5f9', Bronze: '#fdf0e0' };
+        const chip = `<span class="lb-tier-chip" style="background:${tierBg[m.tier]};color:${tierColors[m.tier]}">${m.tier}</span>`;
+        return `<div class="lb-row${m.isYou ? ' lb-you' : ''}">
+      <div class="lb-rank${m.rank <= 3 ? ' top3' : ''}">${m.rank <= 3 ? ['🥇', '🥈', '🥉'][m.rank - 1] : m.rank}</div>
+      <div class="lb-av" style="background:linear-gradient(135deg,${m.color},${m.color}99)">${m.ini}</div>
+      <div class="lb-info">
+        <div class="lb-name">${m.name}${chip}</div>
+        <div class="lb-pts-bar-wrap" style="max-width:160px">
+          <div class="lb-pts-bar"><div class="lb-pts-bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      </div>
+      <div class="lb-pts-val">${m.pts.toLocaleString()} pts</div>
+    </div>`;
+      }).join('');
+    }
+
+    /* ═══════════════════════════════════════
+       FAQ
+    ═══════════════════════════════════════ */
+    function renderFAQs() {
+      const el = document.getElementById('faqGrid');
+      if (!el) return;
+      el.innerHTML = FAQS.map(f => `
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ${f.q}<span class="faq-chev">▼</span>
+      </div>
+      <div class="faq-a">${f.a}</div>
+    </div>`).join('');
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const body = btn.nextElementSibling;
+      const chev = btn.querySelector('.faq-chev');
+      const isOpen = item.classList.contains('open');
+
+      /* Close every currently open FAQ item */
+      document.querySelectorAll('.faq-item.open').forEach(openItem => {
+        openItem.classList.remove('open');
+        const b = openItem.querySelector('.faq-a');
+        const c = openItem.querySelector('.faq-chev');
+        if (b) { b.style.maxHeight = '0'; b.style.padding = '0 18px'; }
+        if (c) { c.style.transform = ''; }
+      });
+
+      /* If this item was closed, now open it */
+      if (!isOpen) {
+        item.classList.add('open');
+        body.style.maxHeight = '300px';
+        body.style.padding = '14px 18px';
+        if (chev) chev.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    /* ═══════════════════════════════════════
+       POINTS HISTORY LIST
+    ═══════════════════════════════════════ */
+    function renderHistList() {
+      const el = document.getElementById('histList');
+      if (!el) return;
+      const icons = { earn: '🛒', redeem: '💎', bonus: '⭐', expire: '⏰' };
+      el.innerHTML = HIST_DATA.map(h => `
+    <div class="hist-row">
+      <div class="hist-icon ${h.type}">${icons[h.type]}</div>
+      <div class="hist-info">
+        <div class="hist-desc">${h.desc}</div>
+        <div class="hist-date">${h.date}</div>
+      </div>
+      <div class="hist-pts ${h.type}">${h.pts > 0 ? '+' : ''}${h.pts.toLocaleString()} pts</div>
+    </div>`).join('');
+    }
+
+    /* ═══════════════════════════════════════
+       CHARTS
+    ═══════════════════════════════════════ */
+    const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    function initCalcChart() {
+      const ctx = document.getElementById('calcChart');
+      if (!ctx) return;
+      calcChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: MONTHS_SHORT,
+          datasets: [{
+            label: 'Points Earned',
+            data: MONTHS_SHORT.map((_, i) => Math.round((5000 / 100) * 12 * (0.8 + Math.random() * 0.4))),
+            backgroundColor: 'rgba(228,196,101,.55)',
+            borderColor: '#b59a3c',
+            borderWidth: 1.5,
+            borderRadius: 6,
+            borderSkipped: false,
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: c => ' ' + Math.round(c.raw).toLocaleString() + ' pts' } }
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { callback: v => v.toLocaleString(), color: 'rgba(255,255,255,.5)', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,.06)' } },
+            x: { grid: { display: false }, ticks: { color: 'rgba(255,255,255,.5)', font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    function initHistChart() {
+      const ctx = document.getElementById('histChart');
+      if (!ctx) return;
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: MONTHS_SHORT,
+          datasets: [
+            {
+              label: 'Points Earned',
+              data: MONTHLY_PTS,
+              borderColor: '#52b788', backgroundColor: 'rgba(82,183,136,.12)',
+              tension: .4, fill: true, pointBackgroundColor: '#52b788',
+              pointRadius: 4, pointHoverRadius: 7, borderWidth: 2.5
+            },
+            {
+              label: 'Points Redeemed',
+              data: MONTHLY_PTS.map(v => Math.round(v * 0.3 * (0.5 + Math.random() * 0.5))),
+              borderColor: '#e4c465', backgroundColor: 'rgba(228,196,101,.08)',
+              tension: .4, fill: true, pointBackgroundColor: '#e4c465',
+              pointRadius: 4, pointHoverRadius: 7, borderWidth: 2, borderDash: [4, 3]
+            }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12, color: '#374151' } },
+            tooltip: { callbacks: { label: c => ' ' + c.raw.toLocaleString() + ' pts' } }
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { callback: v => v.toLocaleString(), font: { size: 10 } }, grid: { color: 'rgba(0,0,0,.04)' } },
+            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    /* ═══════════════════════════════════════
+       CALCULATOR
+    ═══════════════════════════════════════ */
+    function updateCalc() {
+      const spend = parseInt(document.getElementById('spendSlider').value);
+      const organic = document.getElementById('organicToggle').checked;
+      const rate = calcTierRate;
+
+      document.getElementById('calcAmount').textContent = 'KSh ' + spend.toLocaleString();
+
+      // Base points
+      const baseMonthly = Math.round((spend / 100) * rate);
+
+      // Organic bonus — 30% of spend at 2× rate (for Gold default)
+      const organicMulti = calcTierName === 'platinum' ? 3 : calcTierName === 'gold' ? 2 : 1.5;
+      const organicSpend = organic ? spend * 0.3 : 0;
+      const organicBonus = organic ? Math.round((organicSpend / 100) * rate * (organicMulti - 1)) : 0;
+
+      const totalMonthly = baseMonthly + organicBonus;
+      const annualPts = totalMonthly * 12;
+      const cashVal = (totalMonthly / 100).toFixed(2);
+      const annualVal = (annualPts / 100).toFixed(0);
+
+      document.getElementById('crMonthly').textContent = totalMonthly.toLocaleString() + ' pts';
+      document.getElementById('crValue').textContent = 'KSh ' + cashVal;
+      document.getElementById('crAnnual').textContent = (totalMonthly * 12).toLocaleString() + ' pts';
+      document.getElementById('crAnnualVal').textContent = 'KSh ' + parseInt(annualVal).toLocaleString();
+      document.getElementById('crOrganic').textContent = organic ? '+' + organicBonus.toLocaleString() + ' pts' : 'Not included';
+      document.getElementById('crTotal').textContent = annualPts.toLocaleString() + ' pts';
+
+      // Tier reach
+      let tierReach = '', tierNote = '';
+      if (spend * 3 >= 40000) {
+        tierReach = '👑 Platinum tier in 3 months';
+        tierNote = 'Monthly express delivery, 18 pts/KSh 100, dedicated manager!';
+      } else if (spend * 3 >= 15000) {
+        tierReach = '🥇 Gold tier in 3 months';
+        tierNote = 'Unlock free quarterly express delivery and 12 pts/KSh 100';
+      } else if (spend * 3 >= 5000) {
+        tierReach = '🥈 Silver tier in 3 months';
+        tierNote = 'Earn 10 pts/KSh 100 and early access to exclusive sales';
+      } else {
+        const needed = Math.ceil((5000 - spend * 3) / spend);
+        tierReach = '🥉 Bronze · Silver needs KSh ' + Math.max(0, 5000 - spend * 3).toLocaleString() + ' more';
+        tierNote = 'Increase your monthly spend to unlock Silver in ' + Math.max(1, needed) + ' months';
+      }
+      document.getElementById('crTierReach').textContent = tierReach;
+      document.getElementById('crTierNote').textContent = tierNote;
+
+      // Update chart
+      if (calcChart) {
+        calcChart.data.datasets[0].data = MONTHS_SHORT.map((_, i) =>
+          Math.round(totalMonthly * (0.75 + (i / 11) * 0.5 + (Math.random() - 0.5) * 0.15))
+        );
+        calcChart.update('none');
+      }
+    }
+
+    function setCalcTier(name, rate, btn) {
+      calcTierRate = rate;
+      calcTierName = name;
+      document.querySelectorAll('.calc-tier-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateCalc();
+    }
+
+    /* ═══════════════════════════════════════
+       TOAST
+    ═══════════════════════════════════════ */
+    let _tt;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(_tt);
+      _tt = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+  </script>
+</body>
+
+</html>

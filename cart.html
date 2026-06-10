@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Sokoni – Your Cart</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+    integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="icon" type="image/png" href="images/E-SOKONI LOGO.png">
+  <link rel="stylesheet" href="CSS/cart.css">
+</head>
+
+<body>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-bar"></div>
+
+  <!-- Ticker -->
+  <div class="ticker-wrap">
+    <span class="ticker-inner">
+      🚚 Free delivery on orders over <b>KSh 1,500</b> &nbsp;|&nbsp; Same-day delivery before <b>1:00 PM</b>
+      &nbsp;|&nbsp; 🌿 Organic bonus: earn <b>2×</b> points &nbsp;|&nbsp; 🎁 Use code <b>FRESH20</b> for 20% off your
+      first order &nbsp;|&nbsp; ⭐ Over <b>28,000</b> happy members &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      🚚 Free delivery on orders over <b>KSh 1,500</b> &nbsp;|&nbsp; Same-day delivery before <b>1:00 PM</b>
+      &nbsp;|&nbsp; 🌿 Organic bonus: earn <b>2×</b> points &nbsp;|&nbsp; 🎁 Use code <b>FRESH20</b> for 20% off your
+      first order &nbsp;|&nbsp; ⭐ Over <b>28,000</b> happy members
+    </span>
+  </div>
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-logo" style="cursor:pointer" onclick="window.location='index.html'">
+      <img src="images/E-SOKONI LOGO.png" alt="E-Sokoni logo">
+    </div>
+    <div class="nav-search">
+      <input type="text" placeholder="Search items...">
+      <button id="search-btn">
+        <i class="ri-search-line"></i>
+      </button>
+    </div>
+    <div class="nav-links">
+      <a href="index.html#shop">Shop</a>
+    </div>
+    <div class="nav-deliver" onclick="window.location='cart.html#delivery'" style="cursor:pointer">
+      <span>📍</span>
+      <div>
+        <div style="font-size:.72rem;color:var(--muted)">Deliver to</div><strong>Nairobi CBD</strong>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="signup.html">
+        <button class="btn-signin" id="signin-btn">Sign In</button>
+      </a>
+      <a href="cart.html">
+        <button class="btn-cart"><i class="ri-shopping-cart-fill"></i><span class="cart-badge">0</span></button>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <div class="breadcrumb-inner">
+      <a href="index.html">Home</a>
+      <span class="bc-sep">›</span>
+      <a href="index.html#shop">Shop</a>
+      <span class="bc-sep">›</span>
+      <span style="color:var(--text);font-weight:600">Your Cart</span>
+    </div>
+  </div>
+
+  <!-- Checkout Steps -->
+  <div class="checkout-steps">
+    <div class="steps-inner">
+      <div class="step active">
+        <div class="step-circle">1</div><span class="step-label">Cart</span>
+      </div>
+      <div style="width:32px;height:2px;background:var(--border);margin-left: 20px;z-index:0"></div>
+      <div class="step">
+        <div class="step-circle">2</div><span class="step-label">Delivery</span>
+      </div>
+      <div style="width:48px;height:2px;background:var(--border);margin:0 20px;z-index:0"></div>
+      <div class="step">
+        <div class="step-circle">3</div><span class="step-label">Payment</span>
+      </div>
+      <div style="width:48px;height:2px;background:var(--border);margin:0 -4px;z-index:0"></div>
+      <div class="step">
+        <div class="step-circle">4</div><span class="step-label">Confirm</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="cart-page" id="cartPage">
+
+    <!-- LEFT COLUMN -->
+    <div class="cart-main">
+
+      <!-- Cart Items -->
+      <div class="panel" id="cartPanel">
+        <div class="panel-hdr">
+          <h2>🛒 Cart Items <span class="badge" id="itemCount">4 items</span></h2>
+          <span class="panel-hdr-action" onclick="clearCart()">Clear all</span>
+        </div>
+
+        <!-- Threshold banner -->
+        <div class="free-threshold" id="thresholdBanner">
+          <span class="ft-icon">🚚</span>
+          <div class="ft-text">
+            <div class="ft-title" id="ftTitle">Add KSh 200 more for FREE delivery!</div>
+            <div class="ft-sub">Orders over KSh 1,500 deliver free</div>
+          </div>
+          <div class="ft-bar-wrap">
+            <div class="ft-bar" id="ftBar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Substitution banner -->
+        <div class="sub-banner">
+          <span>⚠️</span>
+          <span><strong>1 item</strong> may be substituted — Fresh Strawberries (250g) stock is limited.</span>
+          <button onclick="this.parentElement.remove()">Manage</button>
+        </div>
+
+        <!-- Items list -->
+        <div class="cart-items" id="cartItems"></div>
+
+        <!-- Empty state (hidden by default) -->
+        <div class="empty-cart" id="emptyCart" style="display:none">
+          <div class="empty-icon">🛒</div>
+          <h2 class="empty-title">Your cart is empty</h2>
+          <p class="empty-sub">Looks like you haven't added anything yet. Let's change that!</p>
+          <button class="btn-shop-now" onclick="window.location='index.html#shop'">🛍️ Start Shopping</button>
+        </div>
+
+        <!-- Loyalty mini strip -->
+        <div class="loyalty-mini" id="loyaltyMini">
+          <div class="lm-inner">
+            <div class="lm-icon">🏆</div>
+            <div class="lm-text">
+              <div class="lm-title">You'll earn points on this order!</div>
+              <div class="lm-sub">Silver members earn 8% back · <a href="loyalty.html" style="color:var(--gold)">Join
+                  Rewards</a></div>
+            </div>
+            <div class="lm-pts">
+              <div class="pts-earn" id="loyaltyPts">0</div>
+              <div class="pts-label">pts earned</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved for Later -->
+      <div class="panel" id="savedPanel">
+        <div class="panel-hdr">
+          <h2>💾 Saved for Later <span class="badge" id="savedCount">2 items</span></h2>
+          <span class="panel-hdr-action" style="color:var(--green)" onclick="moveAllToCart()">Move all to cart</span>
+        </div>
+        <div class="saved-items" id="savedItems"></div>
+      </div>
+
+      <!-- Recommended -->
+      <div class="panel">
+        <div class="panel-hdr">
+          <h2>✨ You Might Also Like</h2>
+          <span class="panel-hdr-action" style="color:var(--green)" onclick="window.location='index.html#shop'">See all
+            →</span>
+        </div>
+        <div class="reco-grid" id="recoGrid"></div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="cart-aside">
+
+      <!-- Delivery Address -->
+      <div class="address-panel">
+        <div class="ap-hdr">
+          <h3>📍 Delivery Address</h3>
+          <span class="ap-change" onclick="openCoModal()" id="change-location">Change</span>
+        </div>
+        <div class="address-card selected">
+          <div class="ac-radio">
+            <input type="radio" name="address" checked>
+            <div>
+              <div class="ac-name">Home — Westlands</div>
+              <div class="ac-addr">14 Westlands Road, Apt 3B<br>Nairobi, 00100</div>
+            </div>
+          </div>
+        </div>
+        <div class="address-card">
+          <div class="ac-radio">
+            <input type="radio" name="address">
+            <div>
+              <div class="ac-name">Office — CBD</div>
+              <div class="ac-addr">Kenyatta Avenue, 5th Floor<br>Nairobi, 00100</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="summary-panel">
+        <div class="summary-hdr">
+          <h2>📋 Order Summary</h2>
+        </div>
+        <div class="summary-body">
+          <div class="summary-row"><span class="sr-label">Subtotal (<span id="summaryItemCount">4</span>
+              items)</span><span class="sr-val" id="summarySubtotal">KSh 0</span></div>
+          <div class="summary-row"><span class="sr-label">🚚 Delivery</span><span class="sr-val green"
+              id="summaryDelivery">KSh 0</span></div>
+          <div class="summary-row" id="discountRow" style="display:none"><span class="sr-label">🏷️ Discount</span><span
+              class="sr-val red" id="summaryDiscount">−KSh 0</span></div>
+          <div class="summary-row" id="loyaltyRow" style="display:none"><span class="sr-label">🏆 Loyalty
+              Discount</span><span class="sr-val red" id="summaryLoyalty">−KSh 0</span></div>
+          <div class="summary-divider"></div>
+          <div class="summary-total">
+            <span class="st-label">Total</span>
+            <div>
+              <div class="st-val" id="summaryTotal">KSh 0</div>
+              <div class="st-vat">Incl. 16% VAT</div>
+            </div>
+          </div>
+          <button class="btn-continue-shopping" id="continue-shopping-btn" onclick="window.location='index.html#shop'">
+            🛍️ Continue Shopping
+          </button>
+          <button class="btn-checkout" onclick="openCoModal()">
+            <span class="btn-checkout-shimmer"></span>
+            🔒 Proceed to Checkout
+          </button>
+          <div class="checkout-secure">🔒 256-bit SSL encrypted · PCI compliant</div>
+          <div class="pay-methods">
+            <div class="pay-method">📱 M-Pesa</div>
+            <div class="pay-method">💳 Visa</div>
+            <div class="pay-method">💳 Mastercard</div>
+            <div class="pay-method">🏦 Bank</div>
+          </div>
+        </div>
+        <div class="price-breakdown-toggle" onclick="toggleBreakdown(this)">
+          <span>View price breakdown</span>
+          <span class="pbt-chevron">▼</span>
+        </div>
+        <div class="price-breakdown-body" id="priceBreakdown">
+          <div class="pb-row" id="pb-items"></div>
+          <div class="pb-row"><span>VAT (16%)</span><span id="pb-vat">KSh 0</span></div>
+          <div class="pb-row"><span>Delivery fee</span><span id="pb-delivery">KSh 0</span></div>
+          <div class="pb-row"><span>Packaging</span><span>KSh 0 (eco-friendly)</span></div>
+        </div>
+      </div>
+
+      <!-- Coupon -->
+      <div class="panel">
+        <div class="coupon-area">
+          <div class="coupon-label">🏷️ Promo / Coupon Code</div>
+          <div class="coupon-row">
+            <input class="coupon-input" id="couponInput" type="text" placeholder="Enter code e.g. FRESH20"
+              maxlength="15">
+            <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
+          </div>
+          <div id="couponMsg"></div>
+          <div class="suggested-coupons">
+            <span class="sug-coupon" onclick="fillCoupon('FRESH20')">FRESH20</span>
+            <span class="sug-coupon" onclick="fillCoupon('ORGANIC10')">ORGANIC10</span>
+            <span class="sug-coupon" onclick="fillCoupon('FREESHIP')">FREESHIP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delivery Slot -->
+      <div class="panel">
+        <div class="delivery-section" id="delivery">
+          <h3>🗓️ Choose Delivery Slot</h3>
+          <div class="delivery-type-tabs" id="dtTabs">
+            <div class="dt-tab active" onclick="setDType(this,'standard')">🚚 Standard</div>
+            <div class="dt-tab" onclick="setDType(this,'express')">⚡ Express</div>
+            <div class="dt-tab" onclick="setDType(this,'collect')">🏪 Collect</div>
+          </div>
+          <div class="delivery-dates" id="deliveryDates"></div>
+          <div class="delivery-slots" id="deliverySlots"></div>
+        </div>
+
+        <!-- Special Instructions -->
+        <div class="special-inst">
+          <div class="si-toggle" onclick="toggleSI(this)">
+            <span>📝</span> Add special instructions
+            <span style="margin-left:auto;font-size:.75rem;color:var(--muted)">optional</span>
+          </div>
+          <textarea class="si-textarea" id="siTextarea"
+            placeholder="e.g. Leave at gate, call on arrival, no plastic bags please..."></textarea>
+          <div style="font-size:.72rem;color:var(--muted);margin-top:4px;display:none" id="siCounter">0 / 200 characters
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust -->
+      <div class="trust-strip">
+        <div class="trust-item"><span class="ti-icon">🔒</span>
+          <div><strong>Secure checkout</strong> — SSL encrypted payment</div>
+        </div>
+        <div class="trust-item"><span class="ti-icon">✅</span>
+          <div><strong>Quality guarantee</strong> — full refund if not satisfied</div>
+        </div>
+        <div class="trust-item"><span class="ti-icon">🌿</span>
+          <div><strong>Sustainably sourced</strong> — from verified local farms</div>
+        </div>
+        <div class="trust-item"><span class="ti-icon">🚚</span>
+          <div><strong>Same-day delivery</strong> — orders before 1:00 PM</div>
+        </div>
+        <div class="trust-item"><span class="ti-icon">📞</span>
+          <div><strong>24/7 support</strong> — WhatsApp or call us anytime</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">✅ Item added to cart</div>
+
+  <!-- Checkout Overlay -->
+  <div class="checkout-overlay" id="coOverlay" onclick="closeCoModal()"></div>
+  <div class="checkout-modal" id="coModal">
+    <div class="checkout-box" id="coBox">
+      <button class="co-close" onclick="closeCoModal()">✕</button>
+
+      <!-- Progress dots -->
+      <div class="co-progress">
+        <div class="co-prog-dot active" id="cp0"></div>
+        <div class="co-prog-dot" id="cp1"></div>
+        <div class="co-prog-dot" id="cp2"></div>
+        <div class="co-prog-dot" id="cp3"></div>
+      </div>
+
+      <!-- Step 1: Contact -->
+      <div class="co-step active" id="coStep1">
+        <div class="co-title">Contact Details</div>
+        <div class="co-sub">We'll send your order confirmation here</div>
+        <div class="co-row">
+          <div class="co-field"><label>First Name</label><input type="text" placeholder="Wanjiku" id="coFirst"></div>
+          <div class="co-field"><label>Last Name</label><input type="text" placeholder="Kamau" id="coLast"></div>
+        </div>
+        <div class="co-field"><label>Email Address</label><input type="email" placeholder="you@example.com"
+            id="coEmail"></div>
+        <div class="co-field"><label>Phone Number</label><input type="tel" placeholder="+254 7XX XXX XXX" id="coPhone">
+        </div>
+        <button class="co-btn co-btn-primary" onclick="coNext(2)">Continue → Delivery</button>
+      </div>
+
+      <!-- Step 2: Delivery -->
+      <div class="co-step" id="coStep2">
+        <div class="co-title">Delivery Details</div>
+        <div class="co-sub">Where should we deliver your order?</div>
+        <div class="co-field"><label>Street Address</label><input type="text" placeholder="14 Westlands Road, Apt 3B"
+            id="coAddr"></div>
+        <div class="co-row">
+          <div class="co-field"><label>City</label><input type="text" placeholder="Nairobi" value="Nairobi"></div>
+          <div class="co-field"><label>Postal Code</label><input type="text" placeholder="00100"></div>
+        </div>
+        <div class="co-field">
+          <label>Delivery Slot</label>
+          <select>
+            <option>Thu Apr 17 — 7:00–10:00 AM (Free)</option>
+            <option>Thu Apr 17 — 11:00 AM–1:00 PM (Free)</option>
+            <option>Thu Apr 17 — Express 60-min (+KSh 150)</option>
+            <option>Fri Apr 18 — 7:00–10:00 AM (Free)</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="co-btn co-btn-back" onclick="coBack(1)" style="flex:.4">← Back</button>
+          <button class="co-btn co-btn-primary" onclick="coNext(3)" style="flex:1">Continue → Payment</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Payment -->
+      <div class="co-step" id="coStep3">
+        <div class="co-title">Payment Method</div>
+        <div class="co-sub">Choose how you'd like to pay</div>
+        <div class="pay-options">
+          <div class="pay-option selected" onclick="selectPay(this)">
+            <input type="radio" name="pay" checked>
+            <div class="pay-option-info">
+              <div class="pay-option-name">M-Pesa STK Push</div>
+              <div class="pay-option-sub">Instant payment to your Safaricom line</div>
+            </div>
+            <span class="pay-option-icon">📱</span>
+          </div>
+          <div class="pay-option" onclick="selectPay(this)">
+            <input type="radio" name="pay">
+            <div class="pay-option-info">
+              <div class="pay-option-name">Credit / Debit Card</div>
+              <div class="pay-option-sub">Visa, Mastercard, American Express</div>
+            </div>
+            <span class="pay-option-icon">💳</span>
+          </div>
+          <div class="pay-option" onclick="selectPay(this)">
+            <input type="radio" name="pay">
+            <div class="pay-option-info">
+              <div class="pay-option-name">Bank Transfer (EFT)</div>
+              <div class="pay-option-sub">Direct bank-to-bank transfer</div>
+            </div>
+            <span class="pay-option-icon">🏦</span>
+          </div>
+          <div class="pay-option" onclick="selectPay(this)">
+            <input type="radio" name="pay">
+            <div class="pay-option-info">
+              <div class="pay-option-name">Pay on Delivery</div>
+              <div class="pay-option-sub">Cash or M-Pesa when order arrives</div>
+            </div>
+            <span class="pay-option-icon">🤝</span>
+          </div>
+        </div>
+        <div id="mpesaField" style="margin-bottom:12px">
+          <div class="co-field"><label>M-Pesa Phone Number</label><input type="tel" placeholder="+254 7XX XXX XXX"
+              value="+254 712 345 678"></div>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="co-btn co-btn-back" onclick="coBack(2)" style="flex:.4">← Back</button>
+          <button class="co-btn co-btn-primary" onclick="placeOrder()" style="flex:1" id="placeBtn">🔒 Place
+            Order</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Success -->
+      <div class="co-step" id="coStep4">
+        <div class="success-view">
+          <div class="success-icon">🎉</div>
+          <h2 class="success-title">Order Placed!</h2>
+          <p class="success-sub">Your groceries are being prepared. You'll receive a confirmation SMS and email shortly.
+          </p>
+          <div class="success-order-box">
+            <div class="sob-row"><span>Order #</span><span style="font-weight:700;color:var(--green)"
+                id="orderNum"></span></div>
+            <div class="sob-row"><span>Delivery slot</span><span>Thu, Apr 17 · 7:00–10:00 AM</span></div>
+            <div class="sob-row"><span>Delivery address</span><span>Westlands, Nairobi</span></div>
+            <div class="sob-row"><span>Total paid</span><span id="totalPaid"></span></div>
+          </div>
+          <div class="tracking-steps">
+            <div class="ts-step">
+              <div class="ts-dot active">✓</div>
+              <div class="ts-label">Order Confirmed</div>
+            </div>
+            <div class="ts-step">
+              <div class="ts-dot">🏪</div>
+              <div class="ts-label">Being Prepared</div>
+            </div>
+            <div class="ts-step">
+              <div class="ts-dot">🚚</div>
+              <div class="ts-label">Out for Delivery</div>
+            </div>
+            <div class="ts-step">
+              <div class="ts-dot">🏠</div>
+              <div class="ts-label">Delivered</div>
+            </div>
+          </div>
+          <div
+            style="background:var(--green-pale);border-radius:10px;padding:12px;font-size:.82rem;color:var(--green-dark);margin-bottom:16px">
+            🏆 <strong id="ptsEarned">0 loyalty points</strong> have been credited to your account!
+          </div>
+          <button class="co-btn co-btn-primary" onclick="closeCoModal();window.location='index.html'">🛍️ Continue
+            Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="JS/cart.js"></script>
+</body>
+
+</html>

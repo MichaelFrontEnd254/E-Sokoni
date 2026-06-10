@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Sokoni</title>
+  <link rel="stylesheet" href="CSS/styles.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+    integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="icon" type="image/png" href="images/E-SOKONI LOGO.png">
+</head>
+
+<body>
+
+  <!-- Scroll progress bar -->
+  <div id="scroll-bar"></div>
+
+  <!-- Announcement Bar -->
+  <div class="announce-bar" style="overflow:hidden;">
+    <span class="announce-inner">
+      🚚 Free delivery on orders over <span>KSh 1,500</span> &nbsp;|&nbsp; Same-day delivery available before <span>1:00
+        PM</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      🌿 100% Organic &amp; Locally Sourced &nbsp;|&nbsp; ⭐ Rated #1 Grocery in Nairobi 2024 &nbsp;|&nbsp; 🎁 Join
+      Rewards &amp; earn on every order &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      🚚 Free delivery on orders over <span>KSh 1,500</span> &nbsp;|&nbsp; Same-day delivery available before <span>1:00
+        PM</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      🌿 100% Organic &amp; Locally Sourced &nbsp;|&nbsp; ⭐ Rated #1 Grocery in Nairobi 2024 &nbsp;|&nbsp; 🎁 Join
+      Rewards &amp; earn on every order
+    </span>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <a href="index.html">
+        <img src="images/E-SOKONI LOGO.png" alt="E-Sokoni logo">
+      </a>
+    </div>
+    <div class="nav-search">
+      <input type="text" id="search-input" placeholder="Search items...">
+      <button id="search-btn"><i class="ri-search-2-line"></i></button>
+      <ul id="search-results">
+        <!-- Results will be injected here -->
+      </ul>
+    </div>
+    <div class="nav-links">
+      <a href="#category">Categories</a>
+      <a href="#shop">Shop</a>
+      <a href="#delivery">Delivery</a>
+      <a href="loyalty.html">Loyalty</a>
+    </div>
+    <div class="nav-deliver">
+      <span><i class="ri-map-pin-line"></i></span>
+      <div>
+        <div style="font-size:0.72rem;color:var(--text-muted); cursor: pointer;"
+          onclick="window.location='index.html#delivery'">Deliver to</div>
+        <strong>Nairobi CBD</strong>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="signup.html">
+        <button class="btn-signin" id="signin-btn">Sign In</button>
+      </a>
+      <a href="cart.html">
+        <button class="btn-cart"><i class="ri-shopping-cart-fill"></i><span class="cart-badge">0</span></button>
+      </a>
+    </div>
+    <!-- Hamburger toggle (mobile only) -->
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile search bar (shown below nav on small screens) -->
+  <div class="mobile-search-bar">
+    <div class="mobile-search-inner">
+      <input type="text" placeholder="Search groceries..." id="mobile-search-input">
+      <button><i class="ri-search-2-line"></i></button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <div class="mobile-nav-header">
+      <div class="nav-logo">E-<span>Sokoni</span></div>
+      <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close menu">
+        <i class="ri-close-line"></i>
+      </button>
+    </div>
+    <div class="mobile-nav-deliver">
+      <i class="ri-map-pin-line"></i>
+      <div>
+        <div class="mobile-deliver-label">Deliver to</div>
+        <strong>Nairobi CBD</strong>
+      </div>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#category" class="mobile-nav-link"><i class="ri-grid-line"></i> Categories</a>
+      <a href="#shop" class="mobile-nav-link"><i class="ri-store-line"></i> Shop</a>
+      <a href="#delivery" class="mobile-nav-link"><i class="ri-truck-line"></i> Delivery</a>
+      <a href="loyalty.html" class="mobile-nav-link"><i class="ri-award-line"></i> Loyalty</a>
+    </nav>
+    <div class="mobile-nav-actions">
+      <button class="btn-signin" id="signin-btn-mobile" onclick="window.location.href='signup.html'">Sign In</button>
+      <a href="cart.html">
+        <button class="btn-cart"><i class="ri-shopping-cart-fill"></i><span class="cart-badge"
+            id="cart-badge">0</span></button>
+      </a>
+    </div>
+  </div>
+
+  <!--Show toast if a user tries to shop when they haven't logged in or have an account-->
+  <div class="login-toast" id="errorLogin">
+    <span>
+      Please login or create an account to start shopping.
+    </span>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <span class="leaf" style="left:8%;animation-duration:9s;animation-delay:0s;">🍃</span>
+    <span class="leaf" style="left:22%;animation-duration:12s;animation-delay:2s;">🌿</span>
+    <span class="leaf" style="left:60%;animation-duration:10s;animation-delay:4s;">🍃</span>
+    <span class="leaf" style="left:78%;animation-duration:14s;animation-delay:1s;">🌱</span>
+    <span class="leaf" style="left:90%;animation-duration:8s;animation-delay:6s;">🍃</span>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">100% Organic & Fresh</div>
+        <h1 class="hero-title">
+          Fresh Groceries,<br>
+          <span class="accent">Right to Your Door</span>
+        </h1>
+        <p class="hero-sub">Farm-fresh produce, quality meats, artisan goods — delivered same-day across Nairobi.
+          Supporting local farmers since 2019.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" id="shop-now-btn">🛍️ Shop Now</button>
+          <button class="btn-secondary" id="sched-btn">📅 Schedule Delivery</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="num">4,600<span>+</span></div>
+            <div class="label">Products</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">60<span>min</span></div>
+            <div class="label">Express Delivery</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">98<span>%</span></div>
+            <div class="label">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image-wrap">
+        <img src="images/fresh-vegetables.png" alt="Fresh groceries delivery">
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop by Category -->
+  <div class="w-full-bg-white" id="category">
+    <div class="categories-wrap">
+      <div class="section">
+        <div class="section-header reveal">
+          <div>
+            <h2 class="section-title">Shop by <span>Category</span></h2>
+            <p class="section-sub">Fresh arrivals daily across all departments</p>
+          </div>
+          <a href="#" class="view-all">View all categories →</a>
+        </div>
+        <div class="cat-tabs stagger-children">
+          <button class="cat-tab active" data-filter="all"><span class="cat-icon">🛒</span> All Items <span
+              class="cat-count">9 items</span></button>
+          <button class="cat-tab" data-filter="produce"><span class="cat-icon">🥦</span> Produce <span
+              class="cat-count">3 items</span></button>
+          <button class="cat-tab" data-filter="dairy"><span class="cat-icon">🥛</span> Dairy & Eggs <span
+              class="cat-count">4 items</span></button>
+          <button class="cat-tab" data-filter="meat"><span class="cat-icon">🥩</span> Meat & Fish <span
+              class="cat-count">2 items</span></button>
+          <button class="cat-tab" data-filter="bakery"><span class="cat-icon">🥖</span> Bakery <span class="cat-count">1
+              item</span></button>
+          <button class="cat-tab" data-filter="pantry"><span class="cat-icon">🫙</span> Pantry <span class="cat-count">0
+              items</span></button>
+          <button class="cat-tab" data-filter="drinks"><span class="cat-icon">🧃</span> Drinks <span class="cat-count">0
+              items</span></button>
+          <button class="cat-tab" data-filter="snacks"><span class="cat-icon">🍫</span> Snacks <span class="cat-count">0
+              items</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shop Grid -->
+  <div class="shop-wrap">
+    <div class="section">
+      <div class="shop-layout">
+        <!-- Filters -->
+        <aside class="filters-panel reveal-left">
+          <div class="filters-title">Filters</div>
+          <div class="filter-group">
+            <div class="filter-group-title">Dietary</div>
+            <div class="filter-item"><label><input type="checkbox" name="dietary" value="organic"> Organic</label><span
+                class="filter-count">41</span></div>
+            <div class="filter-item"><label><input type="checkbox" name="dietary" value="vegan"> Vegan</label><span
+                class="filter-count">22</span>
+            </div>
+            <div class="filter-item"><label><input type="checkbox" name="dietary" value="gluten-free">
+                Gluten-Free</label><span class="filter-count">24</span></div>
+            <div class="filter-item"><label><input type="checkbox" name="dietary" value="locally-sourced"> Locally
+                Sourced</label><span class="filter-count">18</span></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-group-title">Brand</div>
+            <div class="filter-item"><label><input type="checkbox" name="brand" value="freshly picked"> Freshly
+                Picked</label></div>
+            <div class="filter-item"><label><input type="checkbox" name="brand" value="nairobi farms"> Nairobi
+                Farms</label></div>
+            <div class="filter-item"><label><input type="checkbox" name="brand" value="greenleaf organic"> GreenLeaf
+                Organic</label></div>
+            <div class="filter-item"><label><input type="checkbox" name="brand" value="wholeside"> Wholeside</label>
+            </div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-group-title">Price Range (KSh)</div>
+            <div class="price-range">
+              <input id="price-range-input" type="range" min="0" max="5000" value="5000">
+              <div class="price-labels"><span>KSh 0</span><span>KSh 5,000</span></div>
+            </div>
+            <div class="price-current">Up to <strong id="price-range-value">KSh 5,000</strong></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-group-title">Rating</div>
+            <div class="stars">
+              <label class="star-row"><input type="radio" name="rating" value="5"> <span
+                  class="stars-display">★★★★★</span> &
+                up</label>
+              <label class="star-row"><input type="radio" name="rating" value="4"> <span
+                  class="stars-display">★★★★</span> &
+                up</label>
+              <label class="star-row"><input type="radio" name="rating" value="3"> <span
+                  class="stars-display">★★★</span> &
+                up</label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Products -->
+        <div class="products-area" id="shop">
+          <div class="products-topbar">
+            <p class="showing-text">Showing <strong>9 items</strong></p>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <select class="sort-select">
+                <option value="featured">Featured</option>
+                <option value="low-high">Price: Low to High</option>
+                <option value="high-low">Price: High to Low</option>
+                <option value="newest">Newest</option>
+              </select>
+              <div class="view-toggle">
+                <button class="view-btn active" id="view-grid">⊞</button>
+                <button class="view-btn" id="view-list">≡</button>
+              </div>
+            </div>
+          </div>
+          <div class="products-grid stagger-children">
+            <!-- Card 1 -->
+            <div class="product-card" data-category="produce" data-brand="Freshly Picked" data-tags="organic"
+              data-rating="4.9" data-price="350">
+              <div class="product-img-wrap">
+                <img src="images/avocado.png" alt="Organic Hass Avocados">
+                <span class="product-tag tag-organic">Organic</span>
+              </div>
+              <div class="product-body">
+                <div class="product-cat">Produce</div>
+                <div class="product-name">Organic Hass Avocados</div>
+                <div class="product-weight">Pack of 3</div>
+                <div class="product-stars"><span class="st">★★★★★</span><span class="count">(4.9 · 046)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="old">KSh 400</span>KSh 350</div>
+                  <button class="btn-add">+</button>
+                </div>
+              </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="product-card" data-category="produce" data-brand="Nairobi Farms" data-tags="sale"
+              data-rating="4.8" data-price="280">
+              <div class="product-img-wrap">
+                <img src="images/strawberries.png" alt="Strawberries">
+                <span class="product-tag tag-sale">Sale</span>
+              </div>
+              <div class="product-body">
+                <div class="product-cat">Produce</div>
+                <div class="product-name">Fresh Strawberries</div>
+                <div class="product-weight">250g punnet</div>
+                <div class="product-stars"><span class="st">★★★★★</span><span class="count">(4.8 · 083)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="old">KSh 320</span>KSh 280</div>
+                  <button class="btn-add">+</button>
+                </div>
+              </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="product-card" data-category="produce" data-brand="GreenLeaf Organic" data-tags="organic"
+              data-rating="4.5" data-price="120">
+              <div class="product-img-wrap">
+                <img src="images/carrots.png" alt="Carrots">
+                <span class="product-tag tag-organic">Organic</span>
+              </div>
+              <div class="product-body">
+                <div class="product-cat">Produce</div>
+                <div class="product-name">Rainbow Carrots Bundle</div>
+                <div class="product-weight">500g bundle</div>
+                <div class="product-stars"><span class="st">★★★★☆</span><span class="count">(4.5 · 140)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="old">KSh 150</span>KSh 120</div>
+                  <button class="btn-add">+</button>
+                </div>
+              </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="product-card" data-category="dairy" data-brand="Wholeside" data-tags="" data-rating="4.9"
+              data-price="180">
+              <div class="product-img-wrap">
+                <img src="images/whole-milk.png" alt="Full-Fat Whole Milk">
+              </div>
+              <div class="product-body">
+                <div class="product-cat">Dairy</div>
+                <div class="product-name">Full-Fat Whole Milk</div>
+                <div class="product-weight">1 litre</div>
+                <div class="product-stars"><span class="st">★★★★★</span><span class="count">(4.9 · 230)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="old">KSh 250</span>KSh 180</div>
+                  <button class="btn-add">+</button>
+                </div>
+              </div>
+            </div>
+            <!-- Card 5 -->
+            <div class="product-card" data-category="dairy" data-brand="Freshly Picked" data-tags="organic"
+              data-rating="4.8" data-price="320">
+              <div class="product-img-wrap">
+                <img src="images/trayof eggs.png" alt="Free-Range Eggs">
+                <span class="product-tag tag-organic">Organic</span>
+              </div>
+              <div class="product-body">
+                <div class="product-cat">Dairy</div>
+                <div class="product-name">Free-Range Eggs</div>
+                <div class="product-weight">Tray of 30</div>
+                <div class="product-stars"><span class="st">★★★★★</span><span class="count">(4.8 · 204)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="old">KSh 380</span>KSh 320</div>
+                  <button class="btn-add">+</button>
+                </div>
+              </div>
+            </div>
+            <!-- Card 6 -->
+            <div class="product-card" data-category="dairy" data-brand="GreenLeaf Organic" data-tags="new"
+              data-rating="4.6" data-price="250">
+              <div class="product-img-wrap">
+                <img src="images/yorghurt.png" alt="Greek Yogurt">
+                <span class="product-tag tag-new">New</span>
+              </div>
+              <div class="product-body">
+                <div class="product-cat">Dairy</div>
+                <div class="product-name">Greek Yogurt</div>
+                <div class="product-weight">500ml tub</div>
+                <div class="product-stars"><span class="st">★★★★★</span><span class="count">(4.6 · 045)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="old">KSh 320</span>KSh 250</div>
+                  <button class="btn-add">+</button>
+                </div>
+              </div>
+            </div>
+            <!-- Card 7 -->
+            <div class="product-card" data-category="meat" data-brand="Nairobi Farms" data-tags="sale" data-rating="4.9"
+              data-price="1200">
+              <div class="product-img-wrap">
+                <img src="images/beef.png" alt="Beef Sirloin">
+                <span class="product-tag tag-sale">Sale</span>
+              </div>
+              <div class="product-body">
+                <div class="product-cat">Meat</div>
+                <div class="product-name">Beef Sirloin Steak</div>
+                <div class="product-weight">500g</div>
+                <div class="product-stars"><span class="st">★★★★★</span><span class="count">(4.9 · 174)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="old">KSh 1,500</span>KSh 1,200</div>
+                  <button class="btn-add">+</button>
+                </div>
+              </div>
+            </div>
+            <!-- Card 8 -->
+            <div class="product-card" data-category="fish" data-brand="Wholeside" data-tags="new" data-rating="4.7"
+              data-price="890">
+              <div class="product-img-wrap">
+                <img src="images/fresh-fish.png" alt="Salmon">
+                <span class="product-tag tag-new">New</span>
+              </div>
+              <div class="product-body">
+                <div class="product-cat">Fish</div>
+                <div class="product-name">Atlantic Salmon Fillet</div>
+                <div class="product-weight">300g</div>
+                <div class="product-stars"><span class="st">★★★★★</span><span class="count">(4.7 · 088)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="old">KSh 1,000</span>KSh 890</div>
+                  <button class="btn-add">+</button>
+                </div>
+              </div>
+            </div>
+            <!-- Card 9 -->
+            <div class="product-card" data-category="bakery" data-brand="Freshly Picked" data-tags="" data-rating="4.9"
+              data-price="380">
+              <div class="product-img-wrap">
+                <img src="images/loaf-bread.png" alt="Sourdough">
+              </div>
+              <div class="product-body">
+                <div class="product-cat">Bakery</div>
+                <div class="product-name">Sourdough Loaf</div>
+                <div class="product-weight">800g</div>
+                <div class="product-stars"><span class="st">★★★★★</span><span class="count">(4.9 · 314)</span></div>
+                <div class="product-footer">
+                  <div class="product-price"><span class="old">KSh 450</span>KSh 380</div>
+                  <button class="btn-add">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="no-products-message" hidden>No items found in this category.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delivery Slots -->
+  <div class="delivery-wrap" id="delivery">
+    <div class="section">
+      <div class="delivery-inner">
+        <div class="delivery-left reveal-left">
+          <p
+            style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--green);margin-bottom:8px;">
+            Choose Your Delivery Slot</p>
+          <h2 class="delivery-title">Delivery That Works for You</h2>
+          <p class="delivery-desc">Schedule your delivery at a time that's convenient. Choose Wednesday and get a
+            mystery gift from local farmers.</p>
+          <div class="delivery-features">
+            <div class="delivery-feat"><span class="icon">⚡</span>
+              <div>
+                <div class="feat-title">Express 60-min</div>
+                <div class="feat-sub">Available select items before 6PM</div>
+              </div>
+            </div>
+            <div class="delivery-feat"><span class="icon">📅</span>
+              <div>
+                <div class="feat-title">Scheduled Delivery</div>
+                <div class="feat-sub">Pick any slot up to 7 days ahead</div>
+              </div>
+            </div>
+            <div class="delivery-feat"><span class="icon">🏪</span>
+              <div>
+                <div class="feat-title">Click & Collect</div>
+                <div class="feat-sub">Pick up from our 13 Nairobi locations</div>
+              </div>
+            </div>
+            <div class="delivery-feat"><span class="icon">📍</span>
+              <div>
+                <div class="feat-title">Real-Time Tracking</div>
+                <div class="feat-sub">Track your order from picked to door</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="delivery-right reveal-right">
+          <div class="slot-dates">
+            <div class="slot-date active">
+              <div class="day">Thu</div>
+              <div class="num">2</div>
+            </div>
+            <div class="slot-date">
+              <div class="day">Fri</div>
+              <div class="num">3</div>
+            </div>
+            <div class="slot-date">
+              <div class="day">Sat</div>
+              <div class="num">4</div>
+            </div>
+            <div class="slot-date">
+              <div class="day">Sun</div>
+              <div class="num">5</div>
+            </div>
+            <div class="slot-date">
+              <div class="day">Mon</div>
+              <div class="num">6</div>
+            </div>
+            <div class="slot-date">
+              <div class="day">Tue</div>
+              <div class="num">7</div>
+            </div>
+            <div class="slot-date">
+              <div class="day">Wed</div>
+              <div class="num">8</div>
+            </div>
+          </div>
+          <div class="slot-times">
+            <div class="slot-time active">
+              <div class="time">7:00 – 10:00 AM</div>
+              <div class="slot-label">Early Morning</div>
+              <span class="avail avail-ok">Available</span>
+            </div>
+            <div class="slot-time unavailable">
+              <div class="time">9:00 – 11:00 AM</div>
+              <div class="slot-label">Morning Rush</div>
+              <span class="avail avail-no">Full</span>
+            </div>
+            <div class="slot-time">
+              <div class="time">11:00 AM – 1:00 PM</div>
+              <div class="slot-label">Late Morning</div>
+              <span class="avail avail-limited">2 Slots Left</span>
+            </div>
+            <div class="slot-time">
+              <div class="time">1:00 – 3:00 PM</div>
+              <div class="slot-label">Afternoon</div>
+              <span class="avail avail-ok">Available</span>
+            </div>
+            <div class="slot-time unavailable">
+              <div class="time">3:00 – 5:00 PM</div>
+              <div class="slot-label">Late Afternoon</div>
+              <span class="avail avail-no">Full</span>
+            </div>
+            <div class="slot-time">
+              <div class="time">5:00 – 7:00 PM</div>
+              <div class="slot-label">Evening</div>
+              <span class="avail avail-ok">Available</span>
+            </div>
+            <div class="slot-time">
+              <div class="time">7:00 – 9:00 PM</div>
+              <div class="slot-label">Night</div>
+              <span class="avail avail-ok">Available</span>
+            </div>
+            <div class="slot-time">
+              <div class="time">Click & Collect</div>
+              <div class="slot-label">Pick up from store</div>
+              <span class="avail avail-ok">Available</span>
+            </div>
+            <div class="slot-time special">
+              <div class="time">Express 60-min</div>
+              <div class="slot-label">Instant delivery</div>
+              <span class="avail avail-special">On Demand</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rewards -->
+  <div class="rewards-wrap">
+    <div class="section">
+      <div class="rewards-inner">
+        <div class="rewards-text reveal-left">
+          <h2>Earn, Save &<br><span>Get Rewarded</span></h2>
+          <p>Join E-Sokoni Rewards and earn points on every purchase. Unlock exclusive discounts, priority delivery, and
+            surprise gifts.</p>
+          <a href="loyalty.html">
+            <button class="btn-join">🎁 Join Free – Start Earning Today →</button>
+          </a>
+        </div>
+        <div class="rewards-tiers stagger-children">
+          <div class="tier-card">
+            <div class="tier-icon">🥉</div>
+            <div class="tier-name">Bronze</div>
+            <div class="tier-pts">0 – 999 pts</div>
+            <div class="tier-perk">5% Points Back<br>Free Delivery Over KSh 1,500</div>
+          </div>
+          <div class="tier-card">
+            <div class="tier-icon">🥈</div>
+            <div class="tier-name">Silver</div>
+            <div class="tier-pts">1,000 – 4,999 pts</div>
+            <div class="tier-perk">8% Points Back<br>Free Delivery Over KSh 1,000<br>Early Access to Sales</div>
+          </div>
+          <div class="tier-card" style="border-color:rgba(228,196,101,0.4);background:rgba(228,196,101,0.08);">
+            <div class="tier-icon">🥇</div>
+            <div class="tier-name">Gold</div>
+            <div class="tier-pts">5,000+ pts</div>
+            <div class="tier-perk">12% Points Back<br>Always Free Delivery<br>Priority Slots<br>Exclusive Gifts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="section">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo">E-<span>Sokoni</span></div>
+          <p>Nairobi's freshest online grocery store. Supporting local farmers. Delivering quality to your door since
+            2019.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#">Produce</a></li>
+            <li><a href="#">Dairy & Eggs</a></li>
+            <li><a href="#">Bakery</a></li>
+            <li><a href="#">Pantry</a></li>
+            <li><a href="#">Drinks</a></li>
+            <li><a href="#">Meat & Fish</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#">Sign In</a></li>
+            <li><a href="#">My Orders</a></li>
+            <li><a href="#">Pantry List</a></li>
+            <li><a href="#">Loyalty Points</a></li>
+            <li><a href="#">Subscriptions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">Delivery Info</a></li>
+            <li><a href="#" onclick="window.location='policy.html'">Returns</a></li>
+            <li><a href="#">Substitutions</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#" onclick="window.location='policy.html'">Privacy Policy</a></li>
+            <li><a href="#" onclick="window.location='terms.html'">Terms Of Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">WhatsApp</a></li>
+            <li><a href="#">Download App</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 E-Sokoni. All rights reserved.</span>
+        <div style="display:flex;gap:20px;">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!--<div class="ai-bot-widget" inert>
+    <button id="aiBotToggle" class="ai-bot-toggle" aria-label="Open help assistant">
+      <span>Need help?</span>
+      <i class="ri-chat-3-line"></i>
+    </button>
+    <div class="ai-bot-panel" id="aiBotPanel" aria-hidden="true">
+      <div class="ai-bot-header">
+        <div>
+          <div class="ai-bot-title">Sokoni Assist</div>
+          <div class="ai-bot-subtitle">Ask about delivery, orders, loyalty or checkout.</div>
+        </div>
+        <button id="aiBotClose" class="ai-bot-close" aria-label="Close assistant">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div class="ai-bot-messages" id="aiBotMessages"></div>
+      <div class="ai-bot-suggestions">
+        <button type="button" class="ai-bot-suggestion">How do I redeem points?</button>
+        <button type="button" class="ai-bot-suggestion">Delivery slots?</button>
+        <button type="button" class="ai-bot-suggestion">Checkout payment help</button>
+      </div>
+      <form id="aiBotForm" class="ai-bot-form">
+        <input id="aiBotInput" type="text" placeholder="Ask a question..." autocomplete="off">
+        <button type="submit"><i class="ri-send-plane-fill"></i></button>
+      </form>
+    </div>
+  </div>-->
+
+  <script src="JS/index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Sokoni — Sign Up / Log In</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+    integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="icon" type="image/png" href="images/E-SOKONI LOGO.png">
+  <style>
+    /* ── RESET & ROOT ─────────────────────── */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    :root {
+      --cream: #fdf8f0;
+      --cream2: #f7efe0;
+      --parchment: #f0e6d3;
+      --green: #1a3a2a;
+      --green2: #2d5a40;
+      --green3: #3d7a55;
+      --leaf: #5a9e6f;
+      --orange: #e8621a;
+      --orange2: #f0894a;
+      --honey: #f5b642;
+      --text: #1a2418;
+      --text2: #4a5e45;
+      --text3: #8a9e85;
+      --border: #ddd5c4;
+      --border2: #e8e0d0;
+      --white: #ffffff;
+      --error: #c0392b;
+      --success: #27784a;
+      --shadow: 0 4px 24px rgba(26, 58, 42, .1);
+      --shadow2: 0 12px 48px rgba(26, 58, 42, .15);
+      --r: 16px;
+      --ease: cubic-bezier(.4, 0, .2, 1);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── LAYOUT ──────────────────────────── */
+    .wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    /* ── LEFT PANEL ──────────────────────── */
+    .panel-left {
+      background: var(--green);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px;
+    }
+
+    /* Organic blob backgrounds */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+    }
+
+    .blob1 {
+      width: 400px;
+      height: 400px;
+      background: rgba(90, 158, 111, .25);
+      top: -100px;
+      right: -80px;
+    }
+
+    .blob2 {
+      width: 300px;
+      height: 300px;
+      background: rgba(232, 98, 26, .15);
+      bottom: 50px;
+      left: -80px;
+    }
+
+    .blob3 {
+      width: 200px;
+      height: 200px;
+      background: rgba(245, 182, 66, .12);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Dot texture */
+    .panel-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    /* Logo */
+    .brand {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--orange);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 16px rgba(232, 98, 26, .4);
+    }
+
+    .brand-name {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -.3px;
+    }
+
+    .brand-name span {
+      color: var(--honey);
+    }
+
+    /* Food illustration center */
+    .food-stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .basket-wrap {
+      position: relative;
+      width: 280px;
+      height: 280px;
+    }
+
+    /* The big basket */
+    .basket-base {
+      position: absolute;
+      inset: 30px 20px 0;
+      background: linear-gradient(160deg, #8b5e3c 0%, #6b4226 60%, #4a2e18 100%);
+      border-radius: 0 0 80px 80px / 0 0 60px 60px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, .4), inset 0 2px 8px rgba(255, 255, 255, .08);
+    }
+
+    .basket-weave {
+      position: absolute;
+      inset: 30px 20px 0;
+      border-radius: 0 0 80px 80px / 0 0 60px 60px;
+      overflow: hidden;
+      opacity: .35;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .15) 0px, rgba(255, 255, 255, .15) 1px, transparent 1px, transparent 18px),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, .15) 0px, rgba(255, 255, 255, .15) 1px, transparent 1px, transparent 18px);
+    }
+
+    .basket-rim {
+      position: absolute;
+      top: 28px;
+      left: 14px;
+      right: 14px;
+      height: 18px;
+      background: linear-gradient(90deg, #9b6e4c, #7a4e2e, #9b6e4c);
+      border-radius: 4px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, .3);
+    }
+
+    .basket-handle {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 60px;
+      border: 10px solid #7a4e2e;
+      border-bottom: none;
+      border-radius: 60px 60px 0 0;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, .2);
+    }
+
+    /* Food items floating */
+    .food-item {
+      position: absolute;
+      font-size: 36px;
+      animation: floatFood 4s ease-in-out infinite;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .3));
+      cursor: default;
+      user-select: none;
+    }
+
+    .f1 {
+      top: -10px;
+      left: 30px;
+      animation-delay: 0s;
+      font-size: 42px;
+    }
+
+    .f2 {
+      top: 10px;
+      right: 20px;
+      animation-delay: .7s;
+      font-size: 34px;
+    }
+
+    .f3 {
+      top: 55px;
+      left: 10px;
+      animation-delay: 1.4s;
+      font-size: 28px;
+    }
+
+    .f4 {
+      top: 60px;
+      right: 10px;
+      animation-delay: .3s;
+      font-size: 30px;
+    }
+
+    .f5 {
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation-delay: 1s;
+      font-size: 38px;
+    }
+
+    @keyframes floatFood {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-3deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(3deg);
+      }
+    }
+
+    .f5 {
+      animation-name: floatFood5;
+    }
+
+    @keyframes floatFood5 {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0) rotate(5deg);
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(-12px) rotate(-5deg);
+      }
+    }
+
+    /* Tagline */
+    .panel-tagline {
+      position: relative;
+      z-index: 2;
+    }
+
+    .panel-tagline h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 34px;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.25;
+      letter-spacing: -.5px;
+      margin-bottom: 12px;
+    }
+
+    .panel-tagline h2 em {
+      font-style: italic;
+      color: var(--honey);
+    }
+
+    .panel-tagline p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, .55);
+      line-height: 1.7;
+      max-width: 320px;
+    }
+
+    /* Trust pills */
+    .trust-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 100px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, .7);
+    }
+
+    .trust-pill span {
+      font-size: 14px;
+    }
+
+    /* ── RIGHT PANEL ─────────────────────── */
+    .panel-right {
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 64px;
+      position: relative;
+    }
+
+    /* Subtle grain */
+    .panel-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .close-page {
+      position: absolute;
+      right: 50px;
+      top: 10px;
+
+      button {
+        border: none;
+        background: none;
+        cursor: pointer;
+
+        i {
+          font-size: 2rem;
+          color: var(--green3);
+          transition: color .2s;
+
+          &:hover {
+            color: var(--accent);
+          }
+        }
+      }
+    }
+
+    /* ── TAB SWITCHER ────────────────────── */
+    .tab-switch {
+      display: flex;
+      background: var(--cream2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .tab-bg {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      width: calc(50% - 4px);
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      transition: transform .35s var(--ease);
+    }
+
+    .tab-bg.right {
+      transform: translateX(calc(100% + 4px));
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text3);
+      transition: color .25s;
+      position: relative;
+      z-index: 1;
+      border-radius: 10px;
+    }
+
+    .tab-btn.active {
+      color: var(--green);
+    }
+
+    /* ── FORM HEADER ─────────────────────── */
+    .form-greeting {
+      margin-bottom: 32px;
+    }
+
+    .form-greeting h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -.5px;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .form-greeting p {
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    /* ── SOCIAL BUTTONS ──────────────────── */
+    .social-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      transition: all .2s var(--ease);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .04);
+    }
+
+    .social-btn:hover {
+      border-color: var(--green3);
+      box-shadow: 0 4px 16px rgba(26, 58, 42, .1);
+      transform: translateY(-1px);
+    }
+
+    .social-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ── DIVIDER ─────────────────────────── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border2);
+    }
+
+    .divider span {
+      font-size: 12px;
+      color: var(--text3);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ── FORM ────────────────────────────── */
+    .form-panels {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-panel {
+      transition: all .4s var(--ease);
+    }
+
+    .form-panel.hidden {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(32px);
+    }
+
+    .form-panel.hidden.left {
+      transform: translateX(-32px);
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      color: var(--text2);
+      margin-bottom: 7px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text3);
+      font-size: 16px;
+      pointer-events: none;
+      transition: color .2s;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 13px 14px 13px 42px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text);
+      outline: none;
+      transition: all .2s var(--ease);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+    }
+
+    input::placeholder {
+      color: var(--text3);
+    }
+
+    input:focus {
+      border-color: var(--green3);
+      box-shadow: 0 0 0 4px rgba(61, 122, 85, .1);
+    }
+
+    input:focus+.input-icon,
+    .input-wrap:focus-within .input-icon {
+      color: var(--green3);
+    }
+
+    /* Password toggle */
+    .pw-toggle {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text3);
+      font-size: 16px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      transition: color .2s;
+    }
+
+    .pw-toggle:hover {
+      color: var(--green);
+    }
+
+    /* Error state */
+    input.error {
+      border-color: var(--error);
+    }
+
+    input.error:focus {
+      box-shadow: 0 0 0 4px rgba(192, 57, 43, .1);
+    }
+
+    .field-error {
+      font-size: 11px;
+      color: var(--error);
+      margin-top: 5px;
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .field-error.show {
+      display: flex;
+    }
+
+    /* ── EXTRAS ──────────────────────────── */
+    .field-extras {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text2);
+      user-select: none;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      display: none;
+    }
+
+    .checkbox-box {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 5px;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .2s;
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+
+    .checkbox-label input:checked+.checkbox-box {
+      background: var(--green2);
+      border-color: var(--green2);
+      color: #fff;
+    }
+
+    .forgot-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--orange);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .forgot-link:hover {
+      color: var(--orange2);
+    }
+
+    /* ── PASSWORD STRENGTH ───────────────── */
+    .pw-strength {
+      margin-top: 8px;
+      display: none;
+    }
+
+    .pw-strength.show {
+      display: block;
+    }
+
+    .strength-bars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 5px;
+    }
+
+    .strength-bar {
+      flex: 1;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--border);
+      transition: background .3s;
+    }
+
+    .strength-bar.weak {
+      background: var(--error);
+    }
+
+    .strength-bar.fair {
+      background: var(--honey);
+    }
+
+    .strength-bar.good {
+      background: var(--leaf);
+    }
+
+    .strength-bar.strong {
+      background: var(--success);
+    }
+
+    .strength-label {
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .strength-label.weak {
+      color: var(--error);
+    }
+
+    .strength-label.fair {
+      color: var(--honey);
+    }
+
+    .strength-label.good {
+      color: var(--leaf);
+    }
+
+    .strength-label.strong {
+      color: var(--success);
+    }
+
+    /* ── TERMS ───────────────────────────── */
+    .terms-text {
+      font-size: 12px;
+      color: var(--text3);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .terms-text a {
+      color: var(--green2);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+    }
+
+    /* ── SUBMIT BTN ──────────────────────── */
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all .25s var(--ease);
+      box-shadow: 0 4px 20px rgba(26, 58, 42, .35);
+      letter-spacing: .3px;
+    }
+
+    .submit-btn:hover {
+      background: var(--green2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(26, 58, 42, .4);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Ripple effect */
+    .submit-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, .08), transparent);
+      pointer-events: none;
+    }
+
+    /* Loading state */
+    .submit-btn.loading .btn-text {
+      opacity: 0;
+    }
+
+    .submit-btn.loading::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 2.5px solid rgba(255, 255, 255, .35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    @keyframes spin {
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    /* ── SWITCH PROMPT ───────────────────── */
+    .switch-prompt {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 14px;
+      color: var(--text2);
+    }
+
+    .switch-prompt button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--orange);
+      padding: 0;
+      transition: color .2s;
+    }
+
+    .switch-prompt button:hover {
+      color: var(--orange2);
+    }
+
+    /* ── SUCCESS TOAST ───────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--green);
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .2);
+      transition: transform .4s var(--ease), opacity .4s;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── MOBILE ──────────────────────────── */
+    @media (max-width: 900px) {
+      .wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .panel-left {
+        display: none;
+      }
+
+      .panel-right {
+        padding: 40px 24px;
+      }
+    }
+
+    /* ── ENTRY ANIM ──────────────────────── */
+    .auth-box {
+      animation: fadeSlideUp .6s .1s both;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .panel-left .brand {
+      animation: fadeSlideUp .5s .05s both;
+    }
+
+    .panel-left .food-stage {
+      animation: fadeSlideUp .6s .2s both;
+    }
+
+    .panel-left .panel-tagline {
+      animation: fadeSlideUp .6s .35s both;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="wrapper">
+
+    <!-- ══ LEFT PANEL ══════════════════════════ -->
+    <div class="panel-left">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+      <div class="blob blob3"></div>
+
+      <div class="brand">
+        <div class="brand-icon">🧺</div>
+        <div class="brand-name">E<span>Sokoni</span></div>
+      </div>
+
+      <div class="food-stage">
+        <div class="basket-wrap">
+          <div class="food-item f5">🥑</div>
+          <div class="food-item f1">🍅</div>
+          <div class="food-item f2">🥦</div>
+          <div class="food-item f3">🍋</div>
+          <div class="food-item f4">🥕</div>
+          <div class="basket-handle"></div>
+          <div class="basket-rim"></div>
+          <div class="basket-base">
+            <div class="basket-weave"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-tagline">
+        <h2>Farm-fresh groceries,<br><em>at your doorstep.</em></h2>
+        <p>Order from trusted local farmers and markets. Get the freshest produce delivered to you in Nairobi within
+          hours.</p>
+        <div class="trust-row">
+          <div class="trust-pill"><span>🚀</span> 2-hour delivery</div>
+          <div class="trust-pill"><span>🌿</span> Organic options</div>
+          <div class="trust-pill"><span>⭐</span> 4.9 rated</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ RIGHT PANEL ═════════════════════════ -->
+    <div class="panel-right">
+      <div class="close-page">
+        <button onclick="window.location.replace('index.html')" title="Close" class="close-signup">
+          <i class="ri-close-circle-fill"></i>
+        </button>
+      </div>
+      <div class="auth-box">
+
+        <!-- Tab switcher -->
+        <div class="tab-switch">
+          <div class="tab-bg" id="tabBg"></div>
+          <button class="tab-btn active" id="tabSignin" onclick="switchTab('signin')">Sign In</button>
+          <button class="tab-btn" id="tabSignup" onclick="switchTab('signup')">Create Account</button>
+        </div>
+
+        <!-- ── SIGN IN FORM ── -->
+        <div class="form-panel" id="panelSignin">
+
+          <div class="form-greeting">
+            <h1>Welcome back 👋</h1>
+            <p>Sign in to your E-Sokoni account and get fresh groceries delivered.</p>
+          </div>
+
+          <div class="social-row">
+            <div class="social-btn" id="googleBtnSignin">
+              <svg width="18" height="18" viewBox="0 0 18 18">
+                <path
+                  d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"
+                  fill="#4285F4" />
+                <path
+                  d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"
+                  fill="#34A853" />
+                <path
+                  d="M3.964 10.706A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.706V4.962H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.038l3.007-2.332z"
+                  fill="#FBBC05" />
+                <path
+                  d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.962L3.964 7.294C4.672 5.163 6.656 3.58 9 3.58z"
+                  fill="#EA4335" />
+              </svg>
+              Sign in with Google
+            </div>
+            <div class="social-btn" id="appleBtnSignin">
+              <svg width="18" height="18" viewBox="0 0 814 1000">
+                <path
+                  d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.3 135.3-316.9 269-316.9 71 0 130.1 46.4 174.6 46.4 42.8 0 109.9-49 192.1-49 31 0 108.2 2.6 168.2 74.4z"
+                  fill="currentColor" />
+                <path
+                  d="M554.1 107.4C575.8 83.3 591 49.8 591 16.2c0-5.2-.5-10.4-1.6-14.4-29.4 1-97.8 19.6-128.3 54.5-20.1 22.7-37.3 56.2-37.3 90.2 0 5.8.6 11.6 1 13.4 2.2.4 5.8 1 9.4 1 26.8 0 91.6-18.3 119.9-53.5z"
+                  fill="currentColor" />
+              </svg>
+              Sign in with Apple
+            </div>
+          </div>
+
+          <div class="divider"><span>or continue with email</span></div>
+
+          <div id="signinForm">
+            <div class="field-group">
+              <label for="si-email">Email address</label>
+              <div class="input-wrap">
+                <span class="input-icon">✉</span>
+                <input type="email" id="si-email" placeholder="you@example.com" oninput="clearError(this)">
+              </div>
+              <div class="field-error" id="si-email-err">✕ Please enter a valid email</div>
+            </div>
+
+            <div class="field-group">
+              <label for="si-password">Password</label>
+              <div class="input-wrap">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="si-password" placeholder="Your password" oninput="clearError(this)">
+                <button class="pw-toggle" onclick="togglePw('si-password', this)" type="button">👁</button>
+              </div>
+              <div class="field-error" id="si-pw-err">✕ Password must be at least 6 characters</div>
+            </div>
+
+            <div class="field-extras">
+              <label class="checkbox-label">
+                <input type="checkbox" id="si-remember">
+                <span class="checkbox-box">✓</span>
+                Remember me
+              </label>
+              <a href="#" class="forgot-link">Forgot password?</a>
+            </div>
+
+            <button class="submit-btn" onclick="handleSignin()">
+              <span class="btn-text">Sign In to FoodBasket</span>
+            </button>
+          </div>
+
+          <div class="switch-prompt">
+            Don't have an account? <button onclick="switchTab('signup')">Create one →</button>
+          </div>
+        </div>
+
+        <!-- ── SIGN UP FORM ── -->
+        <div class="form-panel hidden left" id="panelSignup">
+
+          <div class="form-greeting">
+            <h1>Join E-Sokoni 🥬</h1>
+            <p>Create your free account and start ordering fresh groceries today.</p>
+          </div>
+
+          <div class="social-row">
+            <div class="social-btn" id="googleBtnSignup">
+              <svg width="18" height="18" viewBox="0 0 18 18">
+                <path
+                  d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"
+                  fill="#4285F4" />
+                <path
+                  d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"
+                  fill="#34A853" />
+                <path
+                  d="M3.964 10.706A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.706V4.962H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.038l3.007-2.332z"
+                  fill="#FBBC05" />
+                <path
+                  d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.962L3.964 7.294C4.672 5.163 6.656 3.58 9 3.58z"
+                  fill="#EA4335" />
+              </svg>
+              Sign up with Google
+            </div>
+            <div class="social-btn" id="appleBtnSignup">
+              <svg width="18" height="18" viewBox="0 0 814 1000">
+                <path
+                  d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.3 135.3-316.9 269-316.9 71 0 130.1 46.4 174.6 46.4 42.8 0 109.9-49 192.1-49 31 0 108.2 2.6 168.2 74.4z"
+                  fill="currentColor" />
+                <path
+                  d="M554.1 107.4C575.8 83.3 591 49.8 591 16.2c0-5.2-.5-10.4-1.6-14.4-29.4 1-97.8 19.6-128.3 54.5-20.1 22.7-37.3 56.2-37.3 90.2 0 5.8.6 11.6 1 13.4 2.2.4 5.8 1 9.4 1 26.8 0 91.6-18.3 119.9-53.5z"
+                  fill="currentColor" />
+              </svg>
+              Sign up with Apple
+            </div>
+          </div>
+
+          <div class="divider"><span>or sign up with email</span></div>
+
+          <div id="signupForm">
+            <div class="field-group field-row">
+              <div>
+                <label for="su-fname">First name</label>
+                <div class="input-wrap">
+                  <span class="input-icon">👤</span>
+                  <input type="text" id="su-fname" placeholder="Jane" oninput="clearError(this)">
+                </div>
+                <div class="field-error" id="su-fname-err">✕ Required</div>
+              </div>
+              <div>
+                <label for="su-lname">Last name</label>
+                <div class="input-wrap">
+                  <span class="input-icon">👤</span>
+                  <input type="text" id="su-lname" placeholder="Wanjiku" oninput="clearError(this)">
+                </div>
+                <div class="field-error" id="su-lname-err">✕ Required</div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="su-email">Email address</label>
+              <div class="input-wrap">
+                <span class="input-icon">✉</span>
+                <input type="email" id="su-email" placeholder="you@example.com" oninput="clearError(this)">
+              </div>
+              <div class="field-error" id="su-email-err">✕ Please enter a valid email</div>
+            </div>
+
+            <div class="field-group">
+              <label for="su-phone">Phone number (M-Pesa)</label>
+              <div class="input-wrap">
+                <span class="input-icon">📱</span>
+                <input type="tel" id="su-phone" placeholder="0712 345 678" oninput="clearError(this)">
+              </div>
+              <div class="field-error" id="su-phone-err">✕ Enter a valid Kenyan number</div>
+            </div>
+
+            <div class="field-group">
+              <label for="su-password">Password</label>
+              <div class="input-wrap">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="su-password" placeholder="Create a strong password"
+                  oninput="checkStrength(this)">
+                <button class="pw-toggle" onclick="togglePw('su-password', this)" type="button">👁</button>
+              </div>
+              <div class="field-error" id="su-pw-err">✕ Password must be at least 8 characters</div>
+              <div class="pw-strength" id="pwStrength">
+                <div class="strength-bars">
+                  <div class="strength-bar" id="sb1"></div>
+                  <div class="strength-bar" id="sb2"></div>
+                  <div class="strength-bar" id="sb3"></div>
+                  <div class="strength-bar" id="sb4"></div>
+                </div>
+                <span class="strength-label" id="strengthLabel"></span>
+              </div>
+            </div>
+
+            <p class="terms-text">
+              By creating an account, you agree to FoodBasket's <a href="#">Terms of Service</a> and <a href="#">Privacy
+                Policy</a>. We'll send order updates via SMS.
+            </p>
+
+            <button class="submit-btn" onclick="handleSignup()">
+              <span class="btn-text">Create My Account</span>
+            </button>
+          </div>
+
+          <div class="switch-prompt">
+            Already have an account? <button onclick="switchTab('signin')">Sign in →</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">
+    <span id="toastIcon">✅</span>
+    <span id="toastMsg">Welcome to FoodBasket!</span>
+  </div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script type="text/javascript"
+    src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
+  <script src="JS/signup.js"></script>
+</body>
+
+</html>
